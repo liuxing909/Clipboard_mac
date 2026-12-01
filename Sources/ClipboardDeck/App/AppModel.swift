@@ -3,7 +3,7 @@ import SwiftUI
 import ApplicationServices
 import ClipboardCore
 
-enum ClipFilter: String, CaseIterable, Identifiable {
+enum ClipFilter: String, CaseIterable, Identifiable, Sendable {
     case all = "全部", text = "文字", image = "图片", files = "文件", pinned = "已固定"
     var id: String { rawValue }
     func includes(_ entry: ClipEntry) -> Bool {
@@ -19,17 +19,17 @@ enum ClipFilter: String, CaseIterable, Identifiable {
 
 @MainActor
 final class AppModel: ObservableObject {
-    @Published var entries: [ClipEntry] = [] {
-        didSet { cachedVisibleEntries = nil }
-    }
+    @Published private(set) var entries: [ClipEntry] = []
+    private(set) var visibleEntries: [ClipEntry] = []
+    @Published private(set) var isSearching = false
     @Published var query = "" {
         didSet {
-            if query != oldValue { selectArrivingCapture = false; cachedVisibleEntries = nil; normalizeSelection() }
+            if query != oldValue { selectArrivingCapture = false; updateVisibleEntries() }
         }
     }
     @Published var filter: ClipFilter = .all {
         didSet {
-            if filter != oldValue { selectArrivingCapture = false; cachedVisibleEntries = nil; normalizeSelection() }
+            if filter != oldValue { selectArrivingCapture = false; updateVisibleEntries() }
         }
     }
     @Published var selectedID: UUID? {
@@ -68,7 +68,11 @@ final class AppModel: ObservableObject {
     private(set) var store: HistoryStore?
     private let poller: any ClipboardPolling
     private var monitoringRequested = false
-    private var cachedVisibleEntries: [ClipEntry]?
+    private var orderedEntries: [ClipEntry]?
+    private var searchGeneration: UInt64 = 0
+    private var runningSearch: Task<Void, Never>?
+    // Keep small histories synchronous. Larger full-text scans yield the UI to keyboard input.
+    private static let backgroundSearchBytes = 256 * 1_024
     private var lastChangeCount = 0
     private struct CaptureState {
         let changeCount: Int
@@ -160,19 +164,88 @@ final class AppModel: ObservableObject {
         }
     }
 
-    var visibleEntries: [ClipEntry] {
-        if let cachedVisibleEntries { return cachedVisibleEntries }
-        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        let result = entries.filter { entry in
-            filter.includes(entry)
-                && (q.isEmpty || entry.title.localizedCaseInsensitiveContains(q)
-                    || entry.sourceApp.localizedCaseInsensitiveContains(q))
-        }.sorted {
-            if $0.isPinned != $1.isPinned { return $0.isPinned }
-            return $0.copiedAt > $1.copiedAt
+    deinit { runningSearch?.cancel() }
+
+    private func updateVisibleEntries() {
+        searchGeneration &+= 1
+        runningSearch?.cancel()
+        guard isPanelVisible else {
+            orderedEntries = nil
+            visibleEntries = []
+            if isSearching { isSearching = false }
+            if selectedID != nil { selectedID = nil }
+            return
         }
-        cachedVisibleEntries = result
-        return result
+        let ordered: [ClipEntry]
+        if let orderedEntries {
+            ordered = orderedEntries
+        } else {
+            ordered = entries.sorted {
+                if $0.isPinned != $1.isPinned { return $0.isPinned }
+                return $0.copiedAt > $1.copiedAt
+            }
+            orderedEntries = ordered
+        }
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if term.isEmpty {
+            applySearchResults(filter == .all ? ordered : ordered.filter(filter.includes))
+        } else if requiresBackgroundSearch(ordered, term: term) {
+            visibleEntries = []
+            if !isSearching { isSearching = true }
+            if runningSearch == nil { startSearch(ordered, term: term) }
+        } else {
+            applySearchResults(ordered.filter { filter.includes($0) && Self.matches($0, term: term) })
+        }
+    }
+
+    private func requiresBackgroundSearch(_ ordered: [ClipEntry], term: String) -> Bool {
+        var bytes = term.utf8.count
+        for entry in ordered where filter.includes(entry) {
+            bytes += entry.sourceApp.utf8.count
+            if let text = entry.text {
+                bytes += text.utf8.count
+            } else if entry.kind == .files {
+                // Old records may derive their display title from the stored URLs.
+                if entry.byteCount >= Self.backgroundSearchBytes { return true }
+                bytes += max(0, entry.byteCount)
+            }
+            if bytes >= Self.backgroundSearchBytes { return true }
+        }
+        return false
+    }
+
+    private nonisolated static func matches(_ entry: ClipEntry, term: String) -> Bool {
+        entry.title.localizedCaseInsensitiveContains(term) || entry.sourceApp.localizedCaseInsensitiveContains(term)
+    }
+
+    private func startSearch(_ ordered: [ClipEntry], term: String) {
+        let generation = searchGeneration
+        let filter = filter
+        runningSearch = Task.detached(priority: .userInitiated) { [weak self] in
+            var matches: [ClipEntry] = []
+            for entry in ordered {
+                if Task.isCancelled { break }
+                if filter.includes(entry), Self.matches(entry, term: term) { matches.append(entry) }
+            }
+            await self?.finishSearch(matches, generation: generation)
+        }
+    }
+
+    private func finishSearch(_ results: [ClipEntry], generation: UInt64) {
+        runningSearch = nil
+        guard isSearching else { return }
+        if generation == searchGeneration {
+            applySearchResults(results)
+        } else if let orderedEntries {
+            // While one task was running, keep only the latest request on the model.
+            startSearch(orderedEntries, term: query.trimmingCharacters(in: .whitespacesAndNewlines))
+        }
+    }
+
+    private func applySearchResults(_ results: [ClipEntry]) {
+        visibleEntries = results
+        if isSearching { isSearching = false }
+        normalizeSelection()
     }
 
     var shortcutLabel: String { shortcut.label }
@@ -224,17 +297,16 @@ final class AppModel: ObservableObject {
         guard isPanelVisible != visible else { return }
         isPanelVisible = visible
         thumbnails.setActive(visible)
-        if !visible {
-            showingSettings = false
-        }
+        if !visible { showingSettings = false }
+        updateVisibleEntries()
     }
 
     func prepareForPresentation() {
         query = ""
         showingSettings = false
         // A reopened list starts at the top; Return must target the visible first row.
-        selectedID = visibleEntries.first?.id
         setPanelVisible(true)
+        selectedID = visibleEntries.first?.id
         presentationID = UUID()
         // A panel opened immediately after copying initially shows old history.
         // Follow the arriving newest row unless the user changes selection/search.
@@ -323,10 +395,11 @@ final class AppModel: ObservableObject {
 
     func refresh() {
         entries = store?.entries ?? []
-        normalizeSelection()
+        orderedEntries = nil
+        updateVisibleEntries()
     }
 
-    func normalizeSelection() {
+    private func normalizeSelection() {
         let items = visibleEntries
         if !items.contains(where: { $0.id == selectedID }), selectedID != items.first?.id {
             selectedID = items.first?.id

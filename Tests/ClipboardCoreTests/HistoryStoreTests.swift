@@ -81,6 +81,23 @@ import Testing
         #expect(try HistoryStore(directory: root).entries == store.entries)
     }
 
+    @Test func unpinningOverLimitEvictsImageAndCleansItsFile() throws {
+        let store = try HistoryStore(directory: root, maxItems: 2)
+        let imageID = try store.add(.image(png: Self.onePixelPNG, width: 1, height: 1), sourceApp: "Preview")
+        let imageURL = try #require(store.imageURL(for: store.entries[0]))
+        try store.togglePin(imageID)
+        let textID = try store.add(.text("keep"), sourceApp: "Editor")
+        try store.togglePin(textID)
+        try store.applyLimit(1)
+        #expect(store.entries.count == 2)
+        #expect(try Data(contentsOf: imageURL) == Self.onePixelPNG)
+
+        try store.togglePin(imageID)
+        #expect(store.entries.map(\.id) == [textID])
+        #expect(try HistoryStore(directory: root).entries == store.entries)
+        #expect(!FileManager.default.fileExists(atPath: imageURL.path))
+    }
+
     @Test func unchangedOperationsRecoverOrphanAfterFailedImageCapture() throws {
         for operation in ["remove", "clear", "limit"] {
             let directory = root.appendingPathComponent(operation, isDirectory: true)

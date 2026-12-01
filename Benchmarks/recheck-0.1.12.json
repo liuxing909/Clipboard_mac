@@ -1,0 +1,3522 @@
+{
+  "version": "0.1.12",
+  "date_local": "2026-11-21",
+  "host": {
+    "model": "Apple M5",
+    "memory_bytes": 17179869184,
+    "OS": "macOS 26.3.2 (25D2150)",
+    "x86_64_mode": "Rosetta on the same Mac"
+  },
+  "release_dmg_sha256": "b2f40b4ddd891d705d37f22806b0b0b2a64116bb6475c7f909bd29ac57f92c69",
+  "release_executable_sha256": "4d63fe268df133bde2a4b951ff47337f94b88d61da67c1cb74d1adccecf3a0ca",
+  "relevant_original_source_sha256": {
+    "Sources/ClipboardCore/BoundedFileReader.swift": "4771be9f5aeeb28085cbc328be33f500afad15db06e8b00ba8fbb21977d7a151",
+    "Sources/ClipboardCore/HistoryStore.swift": "8bcb4535f02f5f9054c0df39f0cf9b9399e484ef4356db4e4376281a2d84d5ff",
+    "Sources/ClipboardDeck/App/AppModel.swift": "f06a7accc585c4d12b3d5d42cde3da95253bfce3dd64bfde77447e9bb3042884",
+    "Sources/ClipboardDeck/Clipboard/ClipboardAccess.swift": "5664355dd1d54a2e53ce56240aad1bef70e3a1d0dcad0869ae87cd60498dc063"
+  },
+  "candidate_patch_sha256": "27c6c3daa7f7a83c7c1428cc10f66468274bce12ea032a5429433efd930bac7a",
+  "units": "1 MiB = 1048576 bytes; process physical footprint via task_vm_info or /usr/bin/time -l peak memory footprint. Values exclude the system pasteboard daemon.",
+  "installed_dmg_self_tests": {
+    "arm64": {
+      "stress": {
+        "app_version": "0.1.12",
+        "elapsed_seconds": 27.64196441671811,
+        "memory_metric": "task_vm_info.phys_footprint after each round; not a GUI memory limit or leak proof",
+        "os_version": "Version 26.3.2 (Build 25D2150)",
+        "rounds": 3,
+        "samples": [
+          {
+            "appkit_window_count": 1,
+            "elapsed_seconds": 9.433251166599803,
+            "malloc_allocated_bytes": 104857600,
+            "malloc_in_use_bytes": 23808304,
+            "malloc_live_blocks": 65700,
+            "physical_footprint_mib": 66.67304229736328,
+            "round": 1
+          },
+          {
+            "appkit_window_count": 1,
+            "elapsed_seconds": 9.167184541700408,
+            "malloc_allocated_bytes": 109051904,
+            "malloc_in_use_bytes": 27788320,
+            "malloc_live_blocks": 65057,
+            "physical_footprint_mib": 70.86054229736328,
+            "round": 2
+          },
+          {
+            "appkit_window_count": 1,
+            "elapsed_seconds": 9.041258499957621,
+            "malloc_allocated_bytes": 113246208,
+            "malloc_in_use_bytes": 27818496,
+            "malloc_live_blocks": 65388,
+            "physical_footprint_mib": 72.11056518554688,
+            "round": 3
+          }
+        ],
+        "scope": "repeated isolated self-tests in one process; synthetic content and private pasteboards",
+        "suite": "all"
+      },
+      "pass_groups": 63,
+      "kernel_lifetime_footprint_mib": 221.61061096191406
+    },
+    "x86_64": {
+      "stress": {
+        "app_version": "0.1.12",
+        "elapsed_seconds": 35.70853308297228,
+        "memory_metric": "task_vm_info.phys_footprint after each round; not a GUI memory limit or leak proof",
+        "os_version": "Version 26.3.2 (Build 25D2150)",
+        "rounds": 3,
+        "samples": [
+          {
+            "appkit_window_count": 1,
+            "elapsed_seconds": 12.628951958031394,
+            "malloc_allocated_bytes": 203997184,
+            "malloc_in_use_bytes": 24079696,
+            "malloc_live_blocks": 102122,
+            "physical_footprint_mib": 86.43341827392578,
+            "round": 1
+          },
+          {
+            "appkit_window_count": 1,
+            "elapsed_seconds": 11.56014304200653,
+            "malloc_allocated_bytes": 204734464,
+            "malloc_in_use_bytes": 30192832,
+            "malloc_live_blocks": 135568,
+            "physical_footprint_mib": 105.41400146484375,
+            "round": 2
+          },
+          {
+            "appkit_window_count": 1,
+            "elapsed_seconds": 11.515770290978253,
+            "malloc_allocated_bytes": 204734464,
+            "malloc_in_use_bytes": 25063584,
+            "malloc_live_blocks": 168506,
+            "physical_footprint_mib": 106.23040771484375,
+            "round": 3
+          }
+        ],
+        "scope": "repeated isolated self-tests in one process; synthetic content and private pasteboards",
+        "suite": "all"
+      },
+      "pass_groups": 63,
+      "kernel_lifetime_footprint_mib": 256.53939056396484
+    }
+  },
+  "candidate_application_self_tests": {
+    "mode": "arm64 Release with candidate patch",
+    "passed": [
+      "PASS: private pasteboard text / Unicode / own-write suppression / concealed type / TIFF conversion / PNG output and corruption rejection",
+      "PASS: custom shortcut migration / conflict rollback / retry / restart / corrupt preference fallback",
+      "PASS: shortcut recorder release / no repeat capture / active-key routing / Escape / Tab / focus cleanup",
+      "PASS: pending candidate / Carbon interleave / conflict / 7 cancellation paths / late release / recorder lifetime",
+      "PASS: filtered-result invalidation / selection / pin ordering / hidden-panel cache release / thumbnail reload",
+      "PASS: rich-text category / text search / file category / filename search / selection",
+      "PASS: asynchronous capture and paste / immutable snapshots / bounded backlog retry / newer-copy protection / clear cancellation / pressure UI recovery",
+      "PASS: immediate capture / startup baseline / pause-resume / own-copy suppression / shortcut settings rollback",
+      "PASS: fake hotkey registration / conflict rollback / 2000 replacement attempts / stale event routing / invalid preset / cleanup",
+      "PASS: thumbnail cache byte budget / LRU hits / count limit / replacement / oversized rejection / image release",
+      "PASS: extended format round-trips / text whitespace and byte limits / UTF-8 and UTF-16 HTML / transparent PNG and TIFF pixels / JPEG restart / folder URLs and special filenames",
+      "PASS: RTFD attachment formats / native ordered import / 32-attachment boundary / 33-attachment rejection / plain fallback / failed-write preservation",
+      "PASS: RTF escaped braces and backslash / ANSI and Unicode fallback / native text consumer / hexadecimal and binary PNG destinations / exact bytes after restart / invalid binary length fallback",
+      "PASS: Office-style RTF/HTML / bold and italic / underline and strike / superscript and subscript / hyperlinks / paragraph spacing / ordered and bullet lists / merged table cells / background restart round-trip",
+      "PASS: bounded format mutations / capture immutability / persistent byte round-trips / multipage image rejection / oriented PNG parity / no-fallback mutations",
+      "PASS: formats / HTML and RTF byte preservation and restart / NSTextView font, color and paragraph alignment / RTFD inline PNG and background round-trip / invalid and oversized RTFD protection / rich-text priority / HTML-only / JPEG orientation / ordered local file URLs and missing-file protection / markers on every item / mixed-item rejection",
+      "PASS: polling start/stop idempotence / restart / owner release / stopped callback release",
+      "PASS: background thumbnail decoding / serial bounded work / deduplication / stale-result rejection / pressure recovery / failure suppression / presentation feedback / release / input limits / display-sized decoding / variant isolation and shared budgets",
+      "PASS: clipboard worker FIFO / single concurrency / count and byte budgets / cancellation accounting / capture release / pressure recovery / errors / owner release",
+      "PASS: Catalina AppKit UI / search and actions / 12 settings replacement cycles / recording cancellation / pause labels / window-view-model release",
+      "PASS: title drag routing / 32 modern and legacy reopen cycles / settings recorder teardown / remembered panel position / display changes"
+    ]
+  },
+  "candidate_bounded_reader_correctness": {
+    "cases_passed": {
+      "arm64": 214,
+      "x86_64": 214
+    },
+    "coverage": "210 limit/hint/available-byte combinations at EOF with data and file-position checks; 3 near 20 MiB cap; 1 short pipe stream without a size hint"
+  },
+  "reader_only_alternating_files": {
+    "fixture_sizes_mib": [
+      8,
+      12,
+      17
+    ],
+    "expected_sha256": [
+      "612a91f51ac47b6a38f98795407517e8507cf739dfe4fbae14dbdbc80ece579b",
+      "0e7f1295d1c00f93944004a0b9a55c447127f31f7747285bb43c1b490f6440ec",
+      "e4bf65d331fde21017e508fd342cfeae0c11fac0661c8e26d80f2c985f598745"
+    ],
+    "method": "Read sequentially in a fresh process per version and execution architecture, hash each result before the autorelease pool drains, 18 reads each. Sample 0 before work. Both footprint and lifetime peak in MiB.",
+    "observations": {
+      "candidate-arm64": [
+        {
+          "footprint": 1.4534225463867188,
+          "peak": 1.4690475463867188
+        },
+        {
+          "footprint": 9.7972412109375,
+          "peak": 9.7972412109375
+        },
+        {
+          "footprint": 21.875389099121094,
+          "peak": 21.875389099121094
+        },
+        {
+          "footprint": 39.06291198730469,
+          "peak": 39.06291198730469
+        },
+        {
+          "footprint": 39.06291198730469,
+          "peak": 39.06291198730469
+        },
+        {
+          "footprint": 39.06291198730469,
+          "peak": 39.06291198730469
+        },
+        {
+          "footprint": 39.06291198730469,
+          "peak": 39.06291198730469
+        },
+        {
+          "footprint": 39.09416198730469,
+          "peak": 39.09416198730469
+        },
+        {
+          "footprint": 39.10978698730469,
+          "peak": 39.10978698730469
+        },
+        {
+          "footprint": 39.14103698730469,
+          "peak": 39.14103698730469
+        },
+        {
+          "footprint": 39.14103698730469,
+          "peak": 39.14103698730469
+        },
+        {
+          "footprint": 39.17228698730469,
+          "peak": 39.17228698730469
+        },
+        {
+          "footprint": 39.17228698730469,
+          "peak": 39.17228698730469
+        },
+        {
+          "footprint": 39.20353698730469,
+          "peak": 39.20353698730469
+        },
+        {
+          "footprint": 39.20353698730469,
+          "peak": 39.20353698730469
+        },
+        {
+          "footprint": 39.20353698730469,
+          "peak": 39.20353698730469
+        },
+        {
+          "footprint": 39.21916198730469,
+          "peak": 39.21916198730469
+        },
+        {
+          "footprint": 39.21916198730469,
+          "peak": 39.21916198730469
+        },
+        {
+          "footprint": 39.21916198730469,
+          "peak": 39.21916198730469
+        }
+      ],
+      "candidate-x86_64": [
+        {
+          "footprint": 3.1491470336914062,
+          "peak": 3.1491470336914062
+        },
+        {
+          "footprint": 11.536003112792969,
+          "peak": 11.536003112792969
+        },
+        {
+          "footprint": 23.582923889160156,
+          "peak": 23.582923889160156
+        },
+        {
+          "footprint": 40.71580505371094,
+          "peak": 40.71580505371094
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.829132080078125,
+          "peak": 48.829132080078125
+        },
+        {
+          "footprint": 48.92681121826172,
+          "peak": 48.92681121826172
+        },
+        {
+          "footprint": 48.92681121826172,
+          "peak": 48.92681121826172
+        }
+      ],
+      "stock-arm64": [
+        {
+          "footprint": 1.4534225463867188,
+          "peak": 1.4534225463867188
+        },
+        {
+          "footprint": 11.6097412109375,
+          "peak": 11.6097412109375
+        },
+        {
+          "footprint": 23.734786987304688,
+          "peak": 23.734786987304688
+        },
+        {
+          "footprint": 42.65666198730469,
+          "peak": 42.65666198730469
+        },
+        {
+          "footprint": 50.71918487548828,
+          "peak": 50.71918487548828
+        },
+        {
+          "footprint": 62.73480987548828,
+          "peak": 62.73480987548828
+        },
+        {
+          "footprint": 79.76608276367188,
+          "peak": 79.76608276367188
+        },
+        {
+          "footprint": 87.81295776367188,
+          "peak": 87.81295776367188
+        },
+        {
+          "footprint": 99.84423065185547,
+          "peak": 99.84423065185547
+        },
+        {
+          "footprint": 116.85985565185547,
+          "peak": 116.85985565185547
+        },
+        {
+          "footprint": 124.90675354003906,
+          "peak": 124.90675354003906
+        },
+        {
+          "footprint": 136.93800354003906,
+          "peak": 136.93800354003906
+        },
+        {
+          "footprint": 153.98490142822266,
+          "peak": 153.98490142822266
+        },
+        {
+          "footprint": 162.04740142822266,
+          "peak": 162.04740142822266
+        },
+        {
+          "footprint": 174.09429931640625,
+          "peak": 174.09429931640625
+        },
+        {
+          "footprint": 191.10992431640625,
+          "peak": 191.10992431640625
+        },
+        {
+          "footprint": 199.17244720458984,
+          "peak": 199.17244720458984
+        },
+        {
+          "footprint": 211.18807220458984,
+          "peak": 211.18807220458984
+        },
+        {
+          "footprint": 228.21934509277344,
+          "peak": 228.21934509277344
+        }
+      ],
+      "stock-x86_64": [
+        {
+          "footprint": 3.2546615600585938,
+          "peak": 3.2546615600585938
+        },
+        {
+          "footprint": 18.872032165527344,
+          "peak": 18.872032165527344
+        },
+        {
+          "footprint": 32.071319580078125,
+          "peak": 32.071319580078125
+        },
+        {
+          "footprint": 44.35649871826172,
+          "peak": 44.35649871826172
+        },
+        {
+          "footprint": 41.653350830078125,
+          "peak": 50.74714660644531
+        },
+        {
+          "footprint": 42.465850830078125,
+          "peak": 50.74714660644531
+        },
+        {
+          "footprint": 49.653350830078125,
+          "peak": 50.74714660644531
+        },
+        {
+          "footprint": 56.92290496826172,
+          "peak": 56.92290496826172
+        },
+        {
+          "footprint": 56.92290496826172,
+          "peak": 56.92290496826172
+        },
+        {
+          "footprint": 56.92290496826172,
+          "peak": 56.92290496826172
+        },
+        {
+          "footprint": 56.92290496826172,
+          "peak": 56.92290496826172
+        },
+        {
+          "footprint": 56.92290496826172,
+          "peak": 56.92290496826172
+        },
+        {
+          "footprint": 56.92290496826172,
+          "peak": 56.92290496826172
+        },
+        {
+          "footprint": 56.92290496826172,
+          "peak": 56.92290496826172
+        },
+        {
+          "footprint": 56.92681121826172,
+          "peak": 56.92681121826172
+        },
+        {
+          "footprint": 56.92681121826172,
+          "peak": 56.92681121826172
+        },
+        {
+          "footprint": 56.92681121826172,
+          "peak": 56.92681121826172
+        },
+        {
+          "footprint": 56.92681121826172,
+          "peak": 56.92681121826172
+        },
+        {
+          "footprint": 56.92681121826172,
+          "peak": 56.92681121826172
+        }
+      ]
+    }
+  },
+  "alternating_png_writeback": {
+    "original": {
+      "afterCleanup": {
+        "kernelLifetimePeakMiB": 346.34471130371094,
+        "mallocInUseMiB": 0.853851318359375,
+        "physicalMiB": 328.51658630371094,
+        "residentMiB": 350.578125
+      },
+      "beforeWork": {
+        "kernelLifetimePeakMiB": 5.672492980957031,
+        "mallocInUseMiB": 0.7776947021484375,
+        "physicalMiB": 5.672492980957031,
+        "residentMiB": 24.390625
+      },
+      "fixtures": [
+        {
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "height": 1800,
+          "sha256": "77946f1b0b9307a126aa572ba5c1ceb40505f1af1725655999c32ab4b5cb58f9",
+          "width": 1800
+        },
+        {
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "height": 2200,
+          "sha256": "29b15037c59079858f91f293e438858f42f5807ebd110e80d24416316b1ec713",
+          "width": 2000
+        },
+        {
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "height": 2500,
+          "sha256": "58c072b5ba0874049865f5c549318fdee0bb30683a59be88e04454f45c5632b8",
+          "width": 2490
+        }
+      ],
+      "label": "original",
+      "requested": 24,
+      "rounds": [
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 35.87566375732422,
+            "mallocInUseMiB": 12.33575439453125,
+            "physicalMiB": 26.62566375732422,
+            "residentMiB": 48.515625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 35.87566375732422,
+            "mallocInUseMiB": 12.336776733398438,
+            "physicalMiB": 26.70378875732422,
+            "residentMiB": 58.25
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 1,
+          "readBackAndVerifyMs": 0.9380417177453637,
+          "submitMs": 0.11108326725661755,
+          "untilCommittedMs": 8.192583336494863
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 64.62568664550781,
+            "mallocInUseMiB": 15.234405517578125,
+            "physicalMiB": 52.01631164550781,
+            "residentMiB": 83.546875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 64.62568664550781,
+            "mallocInUseMiB": 15.234893798828125,
+            "physicalMiB": 52.03193664550781,
+            "residentMiB": 96.171875
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 2,
+          "readBackAndVerifyMs": 1.3937916373834014,
+          "submitMs": 0.05220831371843815,
+          "untilCommittedMs": 11.067916639149189
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 105.594482421875,
+            "mallocInUseMiB": 18.908660888671875,
+            "physicalMiB": 87.766357421875,
+            "residentMiB": 131.875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 105.594482421875,
+            "mallocInUseMiB": 18.90692138671875,
+            "physicalMiB": 87.766357421875,
+            "residentMiB": 149.703125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 3,
+          "readBackAndVerifyMs": 1.7249166266992688,
+          "submitMs": 0.04208332393318415,
+          "untilCommittedMs": 15.057708253152668
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 106.344482421875,
+            "mallocInUseMiB": 12.346694946289062,
+            "physicalMiB": 97.063232421875,
+            "residentMiB": 159
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 106.344482421875,
+            "mallocInUseMiB": 12.344619750976562,
+            "physicalMiB": 97.063232421875,
+            "residentMiB": 159
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 4,
+          "readBackAndVerifyMs": 0.34145836252719164,
+          "submitMs": 0.03424996975809336,
+          "untilCommittedMs": 6.033750018104911
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 122.3288803100586,
+            "mallocInUseMiB": 15.235305786132812,
+            "physicalMiB": 109.7195053100586,
+            "residentMiB": 171.640625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 122.3288803100586,
+            "mallocInUseMiB": 15.235244750976562,
+            "physicalMiB": 109.7195053100586,
+            "residentMiB": 171.640625
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 5,
+          "readBackAndVerifyMs": 0.46445836778730154,
+          "submitMs": 0.0345833832398057,
+          "untilCommittedMs": 9.422749979421496
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 145.4070053100586,
+            "mallocInUseMiB": 18.907669067382812,
+            "physicalMiB": 127.5788803100586,
+            "residentMiB": 189.5
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 145.4070053100586,
+            "mallocInUseMiB": 18.907608032226562,
+            "physicalMiB": 127.5788803100586,
+            "residentMiB": 189.5
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 6,
+          "readBackAndVerifyMs": 0.5354166496545076,
+          "submitMs": 0.038541737012565136,
+          "untilCommittedMs": 10.981000028550625
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 146.21955108642578,
+            "mallocInUseMiB": 12.345169067382812,
+            "physicalMiB": 136.93830108642578,
+            "residentMiB": 198.828125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 146.21955108642578,
+            "mallocInUseMiB": 12.345108032226562,
+            "physicalMiB": 136.93830108642578,
+            "residentMiB": 198.828125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 7,
+          "readBackAndVerifyMs": 0.32454170286655426,
+          "submitMs": 0.04537496715784073,
+          "untilCommittedMs": 7.522666594013572
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 162.17267608642578,
+            "mallocInUseMiB": 15.237472534179688,
+            "physicalMiB": 149.56330108642578,
+            "residentMiB": 211.453125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 162.17267608642578,
+            "mallocInUseMiB": 15.235733032226562,
+            "physicalMiB": 149.56330108642578,
+            "residentMiB": 211.453125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 8,
+          "readBackAndVerifyMs": 0.6516249850392342,
+          "submitMs": 0.030416646040976048,
+          "untilCommittedMs": 7.73004163056612
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 185.25082397460938,
+            "mallocInUseMiB": 18.907669067382812,
+            "physicalMiB": 167.42269897460938,
+            "residentMiB": 229.296875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 185.25082397460938,
+            "mallocInUseMiB": 18.907608032226562,
+            "physicalMiB": 167.42269897460938,
+            "residentMiB": 229.296875
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 9,
+          "readBackAndVerifyMs": 0.5593749228864908,
+          "submitMs": 0.03841659054160118,
+          "untilCommittedMs": 10.523041593842208
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 186.00082397460938,
+            "mallocInUseMiB": 12.346145629882812,
+            "physicalMiB": 176.71957397460938,
+            "residentMiB": 238.59375
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 186.00082397460938,
+            "mallocInUseMiB": 12.346084594726562,
+            "physicalMiB": 176.71957397460938,
+            "residentMiB": 238.59375
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 10,
+          "readBackAndVerifyMs": 0.4609166644513607,
+          "submitMs": 0.04537496715784073,
+          "untilCommittedMs": 8.84004170075059
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 201.96959686279297,
+            "mallocInUseMiB": 15.236770629882812,
+            "physicalMiB": 189.36022186279297,
+            "residentMiB": 251.21875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 201.96959686279297,
+            "mallocInUseMiB": 15.236709594726562,
+            "physicalMiB": 189.36022186279297,
+            "residentMiB": 251.21875
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 11,
+          "readBackAndVerifyMs": 0.43041666503995657,
+          "submitMs": 0.03508338704705238,
+          "untilCommittedMs": 8.028916665352881
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 226.96959686279297,
+            "mallocInUseMiB": 18.910659790039062,
+            "physicalMiB": 209.14147186279297,
+            "residentMiB": 271
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 226.96959686279297,
+            "mallocInUseMiB": 18.908584594726562,
+            "physicalMiB": 209.14147186279297,
+            "residentMiB": 271
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 12,
+          "readBackAndVerifyMs": 0.5399166839197278,
+          "submitMs": 0.09662494994699955,
+          "untilCommittedMs": 18.037624889984727
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 227.73524475097656,
+            "mallocInUseMiB": 12.348159790039062,
+            "physicalMiB": 218.45399475097656,
+            "residentMiB": 280.296875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 227.73524475097656,
+            "mallocInUseMiB": 12.346084594726562,
+            "physicalMiB": 218.45399475097656,
+            "residentMiB": 280.296875
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 13,
+          "readBackAndVerifyMs": 0.3065416822209954,
+          "submitMs": 0.03683334216475487,
+          "untilCommittedMs": 5.823208368383348
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 243.68836975097656,
+            "mallocInUseMiB": 15.23760986328125,
+            "physicalMiB": 231.07899475097656,
+            "residentMiB": 292.921875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 243.68836975097656,
+            "mallocInUseMiB": 15.236709594726562,
+            "physicalMiB": 231.07899475097656,
+            "residentMiB": 292.921875
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 14,
+          "readBackAndVerifyMs": 0.4535417538136244,
+          "submitMs": 0.03804173320531845,
+          "untilCommittedMs": 7.833249983377755
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 266.76651763916016,
+            "mallocInUseMiB": 18.908645629882812,
+            "physicalMiB": 248.93839263916016,
+            "residentMiB": 310.765625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 266.76651763916016,
+            "mallocInUseMiB": 18.908584594726562,
+            "physicalMiB": 248.93839263916016,
+            "residentMiB": 310.765625
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 15,
+          "readBackAndVerifyMs": 0.5764582892879844,
+          "submitMs": 0.03658328205347061,
+          "untilCommittedMs": 15.680333250202239
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 267.51651763916016,
+            "mallocInUseMiB": 12.348159790039062,
+            "physicalMiB": 258.23526763916016,
+            "residentMiB": 320.0625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 267.51651763916016,
+            "mallocInUseMiB": 12.346084594726562,
+            "physicalMiB": 258.23526763916016,
+            "residentMiB": 320.0625
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 16,
+          "readBackAndVerifyMs": 0.29841670766472816,
+          "submitMs": 0.032374984584748745,
+          "untilCommittedMs": 5.827791639603674
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 283.48529052734375,
+            "mallocInUseMiB": 15.238784790039062,
+            "physicalMiB": 270.87591552734375,
+            "residentMiB": 332.6875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 283.48529052734375,
+            "mallocInUseMiB": 15.236709594726562,
+            "physicalMiB": 270.87591552734375,
+            "residentMiB": 332.6875
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 17,
+          "readBackAndVerifyMs": 0.408999971114099,
+          "submitMs": 0.04541664384305477,
+          "untilCommittedMs": 11.594958254136145
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 306.54779052734375,
+            "mallocInUseMiB": 18.910598754882812,
+            "physicalMiB": 288.71966552734375,
+            "residentMiB": 350.53125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 306.54779052734375,
+            "mallocInUseMiB": 18.910537719726562,
+            "physicalMiB": 288.71966552734375,
+            "residentMiB": 350.53125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 18,
+          "readBackAndVerifyMs": 0.6805832963436842,
+          "submitMs": 0.032125040888786316,
+          "untilCommittedMs": 10.249958373606205
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 307.31343841552734,
+            "mallocInUseMiB": 12.348098754882812,
+            "physicalMiB": 298.03218841552734,
+            "residentMiB": 359.828125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 307.31343841552734,
+            "mallocInUseMiB": 12.348037719726562,
+            "physicalMiB": 298.03218841552734,
+            "residentMiB": 359.828125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 19,
+          "readBackAndVerifyMs": 0.32433331944048405,
+          "submitMs": 0.04600000102072954,
+          "untilCommittedMs": 7.881958386860788
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 323.26656341552734,
+            "mallocInUseMiB": 15.2406005859375,
+            "physicalMiB": 310.65718841552734,
+            "residentMiB": 372.453125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 323.26656341552734,
+            "mallocInUseMiB": 15.238662719726562,
+            "physicalMiB": 310.65718841552734,
+            "residentMiB": 372.453125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 20,
+          "readBackAndVerifyMs": 0.4645417211577296,
+          "submitMs": 0.04000007174909115,
+          "untilCommittedMs": 7.622041739523411
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 346.34471130371094,
+            "mallocInUseMiB": 18.912612915039062,
+            "physicalMiB": 328.51658630371094,
+            "residentMiB": 390.296875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 346.34471130371094,
+            "mallocInUseMiB": 18.910537719726562,
+            "physicalMiB": 328.51658630371094,
+            "residentMiB": 390.296875
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 21,
+          "readBackAndVerifyMs": 0.556624960154295,
+          "submitMs": 0.03791670314967632,
+          "untilCommittedMs": 11.248458293266594
+        }
+      ],
+      "safetyGuard": "stop after a round if kernel lifetime peak >=332 MiB (headroom below 360 MiB)",
+      "common_first_21_commit_ms": {
+        "n": 21,
+        "median": 8.84004170075059,
+        "p95_nearest_rank": 15.680333250202239
+      },
+      "all_commit_ms": {
+        "n": 21,
+        "median": 8.84004170075059,
+        "p95_nearest_rank": 15.680333250202239
+      },
+      "exit_peak_bytes_time_l": 363168752
+    },
+    "candidate": {
+      "afterCleanup": {
+        "kernelLifetimePeakMiB": 104.1882553100586,
+        "mallocInUseMiB": 0.8603668212890625,
+        "physicalMiB": 86.3601303100586,
+        "residentMiB": 108.5625
+      },
+      "beforeWork": {
+        "kernelLifetimePeakMiB": 5.672515869140625,
+        "mallocInUseMiB": 0.768096923828125,
+        "physicalMiB": 5.672515869140625,
+        "residentMiB": 24.375
+      },
+      "fixtures": [
+        {
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "height": 1800,
+          "sha256": "77946f1b0b9307a126aa572ba5c1ceb40505f1af1725655999c32ab4b5cb58f9",
+          "width": 1800
+        },
+        {
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "height": 2200,
+          "sha256": "29b15037c59079858f91f293e438858f42f5807ebd110e80d24416316b1ec713",
+          "width": 2000
+        },
+        {
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "height": 2500,
+          "sha256": "58c072b5ba0874049865f5c549318fdee0bb30683a59be88e04454f45c5632b8",
+          "width": 2490
+        }
+      ],
+      "label": "candidate",
+      "requested": 60,
+      "rounds": [
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 34.188209533691406,
+            "mallocInUseMiB": 10.136306762695312,
+            "physicalMiB": 24.953834533691406,
+            "residentMiB": 46.8125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 34.188209533691406,
+            "mallocInUseMiB": 10.136260986328125,
+            "physicalMiB": 25.016334533691406,
+            "residentMiB": 56.53125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 1,
+          "readBackAndVerifyMs": 0.8895833743736148,
+          "submitMs": 0.14058337546885014,
+          "untilCommittedMs": 7.962416741065681
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 62.922607421875,
+            "mallocInUseMiB": 13.46624755859375,
+            "physicalMiB": 50.313232421875,
+            "residentMiB": 81.8125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 62.922607421875,
+            "mallocInUseMiB": 13.46673583984375,
+            "physicalMiB": 50.328857421875,
+            "residentMiB": 94.4375
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 2,
+          "readBackAndVerifyMs": 1.2544166529551148,
+          "submitMs": 0.04499999340623617,
+          "untilCommittedMs": 9.691374958492815
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 103.8757553100586,
+            "mallocInUseMiB": 18.686874389648438,
+            "physicalMiB": 86.0632553100586,
+            "residentMiB": 130.15625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 103.8757553100586,
+            "mallocInUseMiB": 18.685638427734375,
+            "physicalMiB": 86.0632553100586,
+            "residentMiB": 147.984375
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 3,
+          "readBackAndVerifyMs": 1.3931249268352985,
+          "submitMs": 0.03966665826737881,
+          "untilCommittedMs": 11.644708341918886
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 103.8757553100586,
+            "mallocInUseMiB": 10.140701293945312,
+            "physicalMiB": 86.0788803100586,
+            "residentMiB": 148
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 103.8757553100586,
+            "mallocInUseMiB": 10.138961791992188,
+            "physicalMiB": 86.0788803100586,
+            "residentMiB": 148
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 4,
+          "readBackAndVerifyMs": 0.3746666479855776,
+          "submitMs": 0.04541664384305477,
+          "untilCommittedMs": 7.712041726335883
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 103.8757553100586,
+            "mallocInUseMiB": 13.468826293945312,
+            "physicalMiB": 86.0788803100586,
+            "residentMiB": 148
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 103.8757553100586,
+            "mallocInUseMiB": 13.467086791992188,
+            "physicalMiB": 86.0788803100586,
+            "residentMiB": 148
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 5,
+          "readBackAndVerifyMs": 0.41508337017148733,
+          "submitMs": 0.03324996214359999,
+          "untilCommittedMs": 6.844124989584088
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 18.686386108398438,
+            "physicalMiB": 86.0945053100586,
+            "residentMiB": 148.015625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 18.686325073242188,
+            "physicalMiB": 86.0945053100586,
+            "residentMiB": 148.015625
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 6,
+          "readBackAndVerifyMs": 0.63699996098876,
+          "submitMs": 0.03887503407895565,
+          "untilCommittedMs": 9.222083375789225
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 10.139511108398438,
+            "physicalMiB": 86.0945053100586,
+            "residentMiB": 148.015625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 10.139450073242188,
+            "physicalMiB": 86.0945053100586,
+            "residentMiB": 148.015625
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 7,
+          "readBackAndVerifyMs": 0.3182917134836316,
+          "submitMs": 0.05066674202680588,
+          "untilCommittedMs": 8.180416654795408
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 13.469650268554688,
+            "physicalMiB": 86.0945053100586,
+            "residentMiB": 148.015625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 13.467575073242188,
+            "physicalMiB": 86.0945053100586,
+            "residentMiB": 148.015625
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 8,
+          "readBackAndVerifyMs": 0.4181250697001815,
+          "submitMs": 0.0345833832398057,
+          "untilCommittedMs": 7.252375013194978
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 18.688064575195312,
+            "physicalMiB": 86.0945053100586,
+            "residentMiB": 148.015625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 18.686325073242188,
+            "physicalMiB": 86.1257553100586,
+            "residentMiB": 148.046875
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 9,
+          "readBackAndVerifyMs": 0.5237499717622995,
+          "submitMs": 0.039499951526522636,
+          "untilCommittedMs": 12.82791665289551
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 10.140487670898438,
+            "physicalMiB": 86.1413803100586,
+            "residentMiB": 148.0625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 10.140762329101562,
+            "physicalMiB": 86.1413803100586,
+            "residentMiB": 148.0625
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 10,
+          "readBackAndVerifyMs": 0.3176666796207428,
+          "submitMs": 0.03324996214359999,
+          "untilCommittedMs": 4.995333380065858
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 13.470504760742188,
+            "physicalMiB": 86.2351303100586,
+            "residentMiB": 148.15625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 103.9226303100586,
+            "mallocInUseMiB": 13.468551635742188,
+            "physicalMiB": 86.2351303100586,
+            "residentMiB": 148.15625
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 11,
+          "readBackAndVerifyMs": 0.412666704505682,
+          "submitMs": 0.052458373829722404,
+          "untilCommittedMs": 7.510958355851471
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0632553100586,
+            "mallocInUseMiB": 18.687362670898438,
+            "physicalMiB": 86.2351303100586,
+            "residentMiB": 148.15625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0632553100586,
+            "mallocInUseMiB": 18.687301635742188,
+            "physicalMiB": 86.2351303100586,
+            "residentMiB": 148.15625
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 12,
+          "readBackAndVerifyMs": 0.7127500139176846,
+          "submitMs": 0.04425004590302706,
+          "untilCommittedMs": 10.554000036790967
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0632553100586,
+            "mallocInUseMiB": 10.142501831054688,
+            "physicalMiB": 86.2351303100586,
+            "residentMiB": 148.15625
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0632553100586,
+            "mallocInUseMiB": 10.140426635742188,
+            "physicalMiB": 86.2351303100586,
+            "residentMiB": 148.15625
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 13,
+          "readBackAndVerifyMs": 0.31925004441291094,
+          "submitMs": 0.04254165105521679,
+          "untilCommittedMs": 6.546791642904282
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0632553100586,
+            "mallocInUseMiB": 13.468612670898438,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0632553100586,
+            "mallocInUseMiB": 13.468551635742188,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 14,
+          "readBackAndVerifyMs": 0.827416661195457,
+          "submitMs": 0.04641665145754814,
+          "untilCommittedMs": 11.350375018082559
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 18.689041137695312,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 18.687301635742188,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 15,
+          "readBackAndVerifyMs": 0.5466250004246831,
+          "submitMs": 0.04854169674217701,
+          "untilCommittedMs": 15.252500073984265
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 10.140487670898438,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 10.140426635742188,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 16,
+          "readBackAndVerifyMs": 0.606624991632998,
+          "submitMs": 0.06304169073700905,
+          "untilCommittedMs": 10.159375029616058
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 13.469451904296875,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 13.468551635742188,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 17,
+          "readBackAndVerifyMs": 0.8530833292752504,
+          "submitMs": 0.06324995774775743,
+          "untilCommittedMs": 13.259791652671993
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 18.689315795898438,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 18.689254760742188,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 18,
+          "readBackAndVerifyMs": 1.0832916013896465,
+          "submitMs": 0.09933335240930319,
+          "untilCommittedMs": 17.525208299048245
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 10.142440795898438,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 10.142379760742188,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 19,
+          "readBackAndVerifyMs": 0.9974583517760038,
+          "submitMs": 0.09254168253391981,
+          "untilCommittedMs": 12.625208357349038
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 13.470565795898438,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 13.470504760742188,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 20,
+          "readBackAndVerifyMs": 1.181375002488494,
+          "submitMs": 0.07958326023072004,
+          "untilCommittedMs": 14.480708283372223
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 18.690292358398438,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 18.689254760742188,
+            "physicalMiB": 86.2663803100586,
+            "residentMiB": 148.1875
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 21,
+          "readBackAndVerifyMs": 0.9677082998678088,
+          "submitMs": 0.08183333557099104,
+          "untilCommittedMs": 17.78154168277979
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 10.142440795898438,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 10.142379760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 22,
+          "readBackAndVerifyMs": 1.0215833317488432,
+          "submitMs": 0.05054171197116375,
+          "untilCommittedMs": 10.428125038743019
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 13.471603393554688,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.0945053100586,
+            "mallocInUseMiB": 13.470504760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 23,
+          "readBackAndVerifyMs": 0.8595417020842433,
+          "submitMs": 0.061416649259626865,
+          "untilCommittedMs": 13.213250087574124
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 18.691497802734375,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 18.689254760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 24,
+          "readBackAndVerifyMs": 0.9911250090226531,
+          "submitMs": 0.11200003791600466,
+          "untilCommittedMs": 17.66733336262405
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 10.142440795898438,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 10.142379760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 25,
+          "readBackAndVerifyMs": 1.0299166897311807,
+          "submitMs": 0.11116673704236746,
+          "untilCommittedMs": 11.208750074729323
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 13.471603393554688,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 13.470504760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 26,
+          "readBackAndVerifyMs": 0.7857916643843055,
+          "submitMs": 0.05412509199231863,
+          "untilCommittedMs": 11.947291670367122
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 18.691390991210938,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 18.689254760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 27,
+          "readBackAndVerifyMs": 0.5736666498705745,
+          "submitMs": 0.035208300687372684,
+          "untilCommittedMs": 10.459708282724023
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 10.144454956054688,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 10.142379760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 28,
+          "readBackAndVerifyMs": 0.3107499796897173,
+          "submitMs": 0.03112491685897112,
+          "untilCommittedMs": 5.091041675768793
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 13.47161865234375,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 13.470794677734375,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 29,
+          "readBackAndVerifyMs": 0.40758331306278706,
+          "submitMs": 0.037791673094034195,
+          "untilCommittedMs": 6.763708312064409
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 18.691329956054688,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 18.689254760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 30,
+          "readBackAndVerifyMs": 0.6121667101979256,
+          "submitMs": 0.057750032283365726,
+          "untilCommittedMs": 12.534666690044105
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 10.144515991210938,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 10.142379760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 31,
+          "readBackAndVerifyMs": 0.3157499013468623,
+          "submitMs": 0.0351249473169446,
+          "untilCommittedMs": 5.3891666466370225
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 13.470565795898438,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 13.470504760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 32,
+          "readBackAndVerifyMs": 0.5734999431297183,
+          "submitMs": 0.025708344765007496,
+          "untilCommittedMs": 10.028166696429253
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 18.689315795898438,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 18.689254760742188,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 33,
+          "readBackAndVerifyMs": 0.5649999948218465,
+          "submitMs": 0.02591672819107771,
+          "untilCommittedMs": 9.211000055074692
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 10.1444091796875,
+            "physicalMiB": 86.3288803100586,
+            "residentMiB": 148.25
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 10.142379760742188,
+            "physicalMiB": 86.3445053100586,
+            "residentMiB": 148.265625
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 34,
+          "readBackAndVerifyMs": 0.33033324871212244,
+          "submitMs": 0.03004167228937149,
+          "untilCommittedMs": 6.90204172860831
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 13.48162841796875,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1570053100586,
+            "mallocInUseMiB": 13.47955322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 35,
+          "readBackAndVerifyMs": 0.41158334352076054,
+          "submitMs": 0.04091672599315643,
+          "untilCommittedMs": 6.928500020876527
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.6983642578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.69830322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 36,
+          "readBackAndVerifyMs": 0.5745833041146398,
+          "submitMs": 0.02804165706038475,
+          "untilCommittedMs": 9.942416683770716
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15350341796875,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15142822265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 37,
+          "readBackAndVerifyMs": 0.29379164334386587,
+          "submitMs": 0.03091676626354456,
+          "untilCommittedMs": 5.127458367496729
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.4796142578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.47955322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 38,
+          "readBackAndVerifyMs": 0.45416667126119137,
+          "submitMs": 0.027541769668459892,
+          "untilCommittedMs": 6.6690833773463964
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.6983642578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.69830322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 39,
+          "readBackAndVerifyMs": 0.5482500419020653,
+          "submitMs": 0.02987496554851532,
+          "untilCommittedMs": 9.143625036813319
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.153564453125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15142822265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 40,
+          "readBackAndVerifyMs": 0.42779173236340284,
+          "submitMs": 0.0354166841134429,
+          "untilCommittedMs": 5.225458298809826
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.48162841796875,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.47955322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 41,
+          "readBackAndVerifyMs": 0.3781666746363044,
+          "submitMs": 0.03016670234501362,
+          "untilCommittedMs": 6.627500057220459
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.6983642578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.69830322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 42,
+          "readBackAndVerifyMs": 0.5746666574850678,
+          "submitMs": 0.03441667649894953,
+          "untilCommittedMs": 9.260083315894008
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.153564453125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15142822265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 43,
+          "readBackAndVerifyMs": 0.33754168543964624,
+          "submitMs": 0.027125002816319466,
+          "untilCommittedMs": 5.113708321005106
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.481292724609375,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.47955322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 44,
+          "readBackAndVerifyMs": 0.3848333144560456,
+          "submitMs": 0.03145833034068346,
+          "untilCommittedMs": 6.790958344936371
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.6983642578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.69830322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 45,
+          "readBackAndVerifyMs": 0.5584167083725333,
+          "submitMs": 0.04333339165896177,
+          "untilCommittedMs": 9.108708356507123
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.152328491210938,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15142822265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 46,
+          "readBackAndVerifyMs": 0.30191661790013313,
+          "submitMs": 0.04254165105521679,
+          "untilCommittedMs": 6.297291722148657
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.481292724609375,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.47955322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 47,
+          "readBackAndVerifyMs": 0.4012499703094363,
+          "submitMs": 0.03550003748387098,
+          "untilCommittedMs": 6.529041682370007
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.70037841796875,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.69830322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 48,
+          "readBackAndVerifyMs": 0.5490833427757025,
+          "submitMs": 0.044791726395487785,
+          "untilCommittedMs": 12.18533341307193
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.153167724609375,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15142822265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 49,
+          "readBackAndVerifyMs": 0.3150834236294031,
+          "submitMs": 0.04158343654125929,
+          "untilCommittedMs": 5.056666675955057
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.48162841796875,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.47955322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 50,
+          "readBackAndVerifyMs": 0.40408328641206026,
+          "submitMs": 0.04200008697807789,
+          "untilCommittedMs": 7.071750005707145
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.700042724609375,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.69830322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 51,
+          "readBackAndVerifyMs": 0.6622083019465208,
+          "submitMs": 0.0319166574627161,
+          "untilCommittedMs": 14.022624935023487
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15350341796875,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15142822265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 52,
+          "readBackAndVerifyMs": 0.3113750135526061,
+          "submitMs": 0.05120830610394478,
+          "untilCommittedMs": 5.264458362944424
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.4796142578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.47955322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 53,
+          "readBackAndVerifyMs": 0.511166756041348,
+          "submitMs": 0.04129169974476099,
+          "untilCommittedMs": 9.657999966293573
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.6983642578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.69830322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 54,
+          "readBackAndVerifyMs": 0.5480833351612091,
+          "submitMs": 0.036458251997828484,
+          "untilCommittedMs": 9.162333328276873
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15350341796875,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15142822265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 55,
+          "readBackAndVerifyMs": 0.3097917651757598,
+          "submitMs": 0.0451250234618783,
+          "untilCommittedMs": 5.359166651032865
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.4796142578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.47955322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 56,
+          "readBackAndVerifyMs": 0.6177084287628531,
+          "submitMs": 0.05370844155550003,
+          "untilCommittedMs": 10.181000106967986
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.6983642578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.69830322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 57,
+          "readBackAndVerifyMs": 0.5701250629499555,
+          "submitMs": 0.03654160536825657,
+          "untilCommittedMs": 9.646041668020189
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.1514892578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 10.15142822265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 9724823,
+          "filename": "fixture-0.png",
+          "index": 58,
+          "readBackAndVerifyMs": 0.3632499137893319,
+          "submitMs": 0.053708325140178204,
+          "untilCommittedMs": 9.095250046811998
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.4796142578125,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 13.47955322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 13206278,
+          "filename": "fixture-1.png",
+          "index": 59,
+          "readBackAndVerifyMs": 0.5599583964794874,
+          "submitMs": 0.055166659876704216,
+          "untilCommittedMs": 8.854708401486278
+        },
+        {
+          "afterCommitted": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.700180053710938,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "afterPoolAndRunLoop": {
+            "kernelLifetimePeakMiB": 104.1882553100586,
+            "mallocInUseMiB": 18.69830322265625,
+            "physicalMiB": 86.3601303100586,
+            "residentMiB": 148.28125
+          },
+          "bytes": 18683243,
+          "filename": "fixture-2.png",
+          "index": 60,
+          "readBackAndVerifyMs": 0.5400000372901559,
+          "submitMs": 0.07945834659039974,
+          "untilCommittedMs": 13.50308337714523
+        }
+      ],
+      "safetyGuard": "stop after a round if kernel lifetime peak >=332 MiB (headroom below 360 MiB)",
+      "common_first_21_commit_ms": {
+        "n": 21,
+        "median": 10.159375029616058,
+        "p95_nearest_rank": 17.525208299048245
+      },
+      "all_commit_ms": {
+        "n": 60,
+        "median": 9.186666691675782,
+        "p95_nearest_rank": 15.252500073984265
+      },
+      "exit_peak_bytes_time_l": 109249304
+    }
+  },
+  "mixed_search_paste_capture": {
+    "after_model_load": {
+      "footprint_bytes": 27312632,
+      "kernel_peak_bytes": 27312632
+    },
+    "after_one_second_idle": {
+      "footprint_bytes": 60654216,
+      "kernel_peak_bytes": 60916360
+    },
+    "before_model": {
+      "footprint_bytes": 1704296,
+      "kernel_peak_bytes": 1704296
+    },
+    "early_returns_blocked": 48,
+    "final_entries": 89,
+    "first_query_cancelled_per_round": 1,
+    "hidden_captures": 48,
+    "hidden_query_cancelled_per_round": 1,
+    "hidden_returns_blocked": 48,
+    "result": "pass",
+    "revision": "0.1.12",
+    "rounds": [
+      {
+        "byte_count": 262156,
+        "capture_ms": 16.033833384513855,
+        "copy_ms": 6.167666673660278,
+        "footprint_bytes": 48497240,
+        "kernel_peak_bytes": 48497240,
+        "latest_input_ms": 0.005249977111816406,
+        "latest_ready_ms": 139.09258329868317,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.04824995994567871,
+        "reopen_ms": 0.04387497901916504,
+        "round": 1
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.16587495803833,
+        "copy_ms": 5.728000044822693,
+        "footprint_bytes": 48595544,
+        "kernel_peak_bytes": 48775768,
+        "latest_input_ms": 0.0028333663940429688,
+        "latest_ready_ms": 127.7086250782013,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.009958267211914062,
+        "reopen_ms": 0.03237497806549072,
+        "round": 2
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.127833247184753,
+        "copy_ms": 5.275499939918518,
+        "footprint_bytes": 48677488,
+        "kernel_peak_bytes": 48923248,
+        "latest_input_ms": 0.0042084455490112305,
+        "latest_ready_ms": 121.52412497997284,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.014416813850402832,
+        "reopen_ms": 0.031333208084106445,
+        "round": 3
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 12.465291619300842,
+        "copy_ms": 5.92633330821991,
+        "footprint_bytes": 48972400,
+        "kernel_peak_bytes": 48972400,
+        "latest_input_ms": 0.004374980926513672,
+        "latest_ready_ms": 135.53062498569489,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.02091658115386963,
+        "reopen_ms": 0.03162503242492676,
+        "round": 4
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.336958408355713,
+        "copy_ms": 5.423166632652283,
+        "footprint_bytes": 49054344,
+        "kernel_peak_bytes": 49300104,
+        "latest_input_ms": 0.004291653633117676,
+        "latest_ready_ms": 123.11308336257935,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.0350416898727417,
+        "reopen_ms": 0.029791712760925293,
+        "round": 5
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 11.860375046730042,
+        "copy_ms": 5.164749979972839,
+        "footprint_bytes": 49119880,
+        "kernel_peak_bytes": 49349256,
+        "latest_input_ms": 0.00462496280670166,
+        "latest_ready_ms": 120.24333333969116,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.01574993133544922,
+        "reopen_ms": 0.034333229064941406,
+        "round": 6
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.556666612625122,
+        "copy_ms": 6.271541714668274,
+        "footprint_bytes": 49185416,
+        "kernel_peak_bytes": 49447560,
+        "latest_input_ms": 0.00420832633972168,
+        "latest_ready_ms": 127.95850002765656,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.01683330535888672,
+        "reopen_ms": 0.030249953269958496,
+        "round": 7
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 12.054375052452087,
+        "copy_ms": 6.113333225250244,
+        "footprint_bytes": 49349256,
+        "kernel_peak_bytes": 49447560,
+        "latest_input_ms": 0.004875063896179199,
+        "latest_ready_ms": 127.33404171466827,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.020750045776367188,
+        "reopen_ms": 0.02974998950958252,
+        "round": 8
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.161249995231628,
+        "copy_ms": 6.238749980926514,
+        "footprint_bytes": 49349256,
+        "kernel_peak_bytes": 49627784,
+        "latest_input_ms": 0.005583405494689941,
+        "latest_ready_ms": 123.14445841312408,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.016875028610229492,
+        "reopen_ms": 0.03420829772949219,
+        "round": 9
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.219666600227356,
+        "copy_ms": 6.224208235740662,
+        "footprint_bytes": 49349256,
+        "kernel_peak_bytes": 49627784,
+        "latest_input_ms": 0.005874991416931152,
+        "latest_ready_ms": 118.87062501907349,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.018541693687438965,
+        "reopen_ms": 0.03216671943664551,
+        "round": 10
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.10045838356018,
+        "copy_ms": 6.23716676235199,
+        "footprint_bytes": 49349256,
+        "kernel_peak_bytes": 49627784,
+        "latest_input_ms": 0.006333351135253906,
+        "latest_ready_ms": 125.69758331775665,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.019583463668823242,
+        "reopen_ms": 0.030791759490966797,
+        "round": 11
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 14.221833348274231,
+        "copy_ms": 5.271749973297119,
+        "footprint_bytes": 49414792,
+        "kernel_peak_bytes": 49627784,
+        "latest_input_ms": 0.0059583187103271484,
+        "latest_ready_ms": 130.36170828342438,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.02012491226196289,
+        "reopen_ms": 0.03141665458679199,
+        "round": 12
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.122000098228455,
+        "copy_ms": 6.003250002861023,
+        "footprint_bytes": 49431176,
+        "kernel_peak_bytes": 49693320,
+        "latest_input_ms": 0.011250019073486328,
+        "latest_ready_ms": 125.58808326721191,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.023708343505859375,
+        "reopen_ms": 0.037041664123535156,
+        "round": 13
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.52887499332428,
+        "copy_ms": 6.238583326339722,
+        "footprint_bytes": 49463944,
+        "kernel_peak_bytes": 49742472,
+        "latest_input_ms": 0.006666779518127441,
+        "latest_ready_ms": 130.92950010299683,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.018916606903076172,
+        "reopen_ms": 0.03220832347869873,
+        "round": 14
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 15.25070834159851,
+        "copy_ms": 5.211250066757202,
+        "footprint_bytes": 60048008,
+        "kernel_peak_bytes": 60048008,
+        "latest_input_ms": 0.007124900817871094,
+        "latest_ready_ms": 121.41354167461395,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.02054154872894287,
+        "reopen_ms": 0.033791542053222656,
+        "round": 15
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 14.515958309173584,
+        "copy_ms": 6.122416615486145,
+        "footprint_bytes": 60113544,
+        "kernel_peak_bytes": 60129928,
+        "latest_input_ms": 0.006833314895629883,
+        "latest_ready_ms": 133.66441667079926,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.024500012397766113,
+        "reopen_ms": 0.03175008296966553,
+        "round": 16
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.588833332061768,
+        "copy_ms": 6.241416692733765,
+        "footprint_bytes": 60162696,
+        "kernel_peak_bytes": 60424840,
+        "latest_input_ms": 0.007541656494140625,
+        "latest_ready_ms": 125.69004166126251,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.019874930381774902,
+        "reopen_ms": 0.03370833396911621,
+        "round": 17
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.595083355903625,
+        "copy_ms": 6.246666669845581,
+        "footprint_bytes": 60162696,
+        "kernel_peak_bytes": 60441224,
+        "latest_input_ms": 0.007833361625671387,
+        "latest_ready_ms": 123.50054168701172,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.02716660499572754,
+        "reopen_ms": 0.03270828723907471,
+        "round": 18
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.887041568756104,
+        "copy_ms": 6.232833385467529,
+        "footprint_bytes": 60162696,
+        "kernel_peak_bytes": 60441224,
+        "latest_input_ms": 0.007916688919067383,
+        "latest_ready_ms": 125.8527500629425,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.021124958992004395,
+        "reopen_ms": 0.0339583158493042,
+        "round": 19
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 15.79449999332428,
+        "copy_ms": 6.102791666984558,
+        "footprint_bytes": 60195464,
+        "kernel_peak_bytes": 60441224,
+        "latest_input_ms": 0.007791757583618164,
+        "latest_ready_ms": 131.758291721344,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.027750015258789062,
+        "reopen_ms": 0.03437495231628418,
+        "round": 20
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 13.479541659355164,
+        "copy_ms": 6.22404158115387,
+        "footprint_bytes": 60211848,
+        "kernel_peak_bytes": 60473992,
+        "latest_input_ms": 0.0076667070388793945,
+        "latest_ready_ms": 133.99029171466827,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.022333383560180664,
+        "reopen_ms": 0.03712499141693115,
+        "round": 21
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.624416708946228,
+        "copy_ms": 6.215416789054871,
+        "footprint_bytes": 60211848,
+        "kernel_peak_bytes": 60490376,
+        "latest_input_ms": 0.007500052452087402,
+        "latest_ready_ms": 135.16587507724762,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.022458314895629883,
+        "reopen_ms": 0.033083200454711914,
+        "round": 22
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.415625095367432,
+        "copy_ms": 6.278958201408386,
+        "footprint_bytes": 60244616,
+        "kernel_peak_bytes": 60490376,
+        "latest_input_ms": 0.007625102996826172,
+        "latest_ready_ms": 121.32937502861023,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.021625161170959473,
+        "reopen_ms": 0.050750017166137695,
+        "round": 23
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 12.323500037193298,
+        "copy_ms": 6.163791656494141,
+        "footprint_bytes": 60261000,
+        "kernel_peak_bytes": 60490376,
+        "latest_input_ms": 0.008750081062316895,
+        "latest_ready_ms": 131.5401667356491,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.02829158306121826,
+        "reopen_ms": 0.03516674041748047,
+        "round": 24
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.067541599273682,
+        "copy_ms": 5.59737491607666,
+        "footprint_bytes": 60261000,
+        "kernel_peak_bytes": 60539528,
+        "latest_input_ms": 0.00883328914642334,
+        "latest_ready_ms": 121.26845824718475,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.02241671085357666,
+        "reopen_ms": 0.03679156303405762,
+        "round": 25
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.280333399772644,
+        "copy_ms": 6.292583346366882,
+        "footprint_bytes": 60277384,
+        "kernel_peak_bytes": 60539528,
+        "latest_input_ms": 0.007583260536193848,
+        "latest_ready_ms": 132.05604159832,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.022750020027160645,
+        "reopen_ms": 0.036750078201293945,
+        "round": 26
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.161708354949951,
+        "copy_ms": 5.789083361625671,
+        "footprint_bytes": 60277384,
+        "kernel_peak_bytes": 60555912,
+        "latest_input_ms": 0.009750008583068848,
+        "latest_ready_ms": 127.49791669845581,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.025083303451538086,
+        "reopen_ms": 0.035374999046325684,
+        "round": 27
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 16.800000071525574,
+        "copy_ms": 6.1590416431427,
+        "footprint_bytes": 60342920,
+        "kernel_peak_bytes": 60555912,
+        "latest_input_ms": 0.009791731834411621,
+        "latest_ready_ms": 140.36500000953674,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.027916789054870605,
+        "reopen_ms": 0.04062509536743164,
+        "round": 28
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.890874862670898,
+        "copy_ms": 6.180291771888733,
+        "footprint_bytes": 60375688,
+        "kernel_peak_bytes": 60654216,
+        "latest_input_ms": 0.008750081062316895,
+        "latest_ready_ms": 133.82925009727478,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.027666687965393066,
+        "reopen_ms": 0.040000081062316895,
+        "round": 29
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.665166735649109,
+        "copy_ms": 5.606333374977112,
+        "footprint_bytes": 60375688,
+        "kernel_peak_bytes": 60654216,
+        "latest_input_ms": 0.010166645050048828,
+        "latest_ready_ms": 127.36179161071777,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.025791645050048828,
+        "reopen_ms": 0.037958383560180664,
+        "round": 30
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.377666592597961,
+        "copy_ms": 5.969916582107544,
+        "footprint_bytes": 60392072,
+        "kernel_peak_bytes": 60654216,
+        "latest_input_ms": 0.010708332061767578,
+        "latest_ready_ms": 121.02912497520447,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.02691662311553955,
+        "reopen_ms": 0.03762507438659668,
+        "round": 31
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 12.404458165168762,
+        "copy_ms": 6.132791757583618,
+        "footprint_bytes": 60392072,
+        "kernel_peak_bytes": 60654216,
+        "latest_input_ms": 0.008666634559631348,
+        "latest_ready_ms": 127.77754163742065,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.03191661834716797,
+        "reopen_ms": 0.038375020027160645,
+        "round": 32
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 12.50112497806549,
+        "copy_ms": 6.257291674613953,
+        "footprint_bytes": 60392072,
+        "kernel_peak_bytes": 60670600,
+        "latest_input_ms": 0.010958313941955566,
+        "latest_ready_ms": 120.74354159832001,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.02704167366027832,
+        "reopen_ms": 0.036333322525024414,
+        "round": 33
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.262916564941406,
+        "copy_ms": 6.268708348274231,
+        "footprint_bytes": 60424840,
+        "kernel_peak_bytes": 60670600,
+        "latest_input_ms": 0.01112508773803711,
+        "latest_ready_ms": 127.90312504768372,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.026041746139526367,
+        "reopen_ms": 0.04091668128967285,
+        "round": 34
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 16.266916751861572,
+        "copy_ms": 6.317916631698608,
+        "footprint_bytes": 60490376,
+        "kernel_peak_bytes": 60736136,
+        "latest_input_ms": 0.011374950408935547,
+        "latest_ready_ms": 128.8023750782013,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.026125073432922363,
+        "reopen_ms": 0.03762507438659668,
+        "round": 35
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 14.083500027656555,
+        "copy_ms": 6.174583315849304,
+        "footprint_bytes": 60523144,
+        "kernel_peak_bytes": 60736136,
+        "latest_input_ms": 0.011041641235351562,
+        "latest_ready_ms": 139.48587501049042,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.03262495994567871,
+        "reopen_ms": 0.0388333797454834,
+        "round": 36
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.09012496471405,
+        "copy_ms": 5.273083329200745,
+        "footprint_bytes": 60523144,
+        "kernel_peak_bytes": 60801672,
+        "latest_input_ms": 0.011625051498413086,
+        "latest_ready_ms": 124.16212511062622,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.027833223342895508,
+        "reopen_ms": 0.03745830059051514,
+        "round": 37
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.783875107765198,
+        "copy_ms": 5.537624955177307,
+        "footprint_bytes": 60523144,
+        "kernel_peak_bytes": 60801672,
+        "latest_input_ms": 0.011666655540466309,
+        "latest_ready_ms": 130.96358335018158,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.026666641235351562,
+        "reopen_ms": 0.039208412170410156,
+        "round": 38
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 15.940666675567627,
+        "copy_ms": 5.252958297729492,
+        "footprint_bytes": 60523144,
+        "kernel_peak_bytes": 60801672,
+        "latest_input_ms": 0.010583281517028809,
+        "latest_ready_ms": 128.6968333721161,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.029124975204467773,
+        "reopen_ms": 0.036875009536743164,
+        "round": 39
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 14.158125042915344,
+        "copy_ms": 6.161666750907898,
+        "footprint_bytes": 60539528,
+        "kernel_peak_bytes": 60801672,
+        "latest_input_ms": 0.009833335876464844,
+        "latest_ready_ms": 139.84449994564056,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.02837502956390381,
+        "reopen_ms": 0.039875030517578125,
+        "round": 40
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.684208273887634,
+        "copy_ms": 6.241500020027161,
+        "footprint_bytes": 60555912,
+        "kernel_peak_bytes": 60818056,
+        "latest_input_ms": 0.013333439826965332,
+        "latest_ready_ms": 124.7645833492279,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.030500054359436035,
+        "reopen_ms": 0.04020833969116211,
+        "round": 41
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 18.56350004673004,
+        "copy_ms": 6.244708299636841,
+        "footprint_bytes": 60555912,
+        "kernel_peak_bytes": 60834440,
+        "latest_input_ms": 0.013249874114990234,
+        "latest_ready_ms": 125.05854165554047,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.03100001811981201,
+        "reopen_ms": 0.03941655158996582,
+        "round": 42
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 14.432458281517029,
+        "copy_ms": 6.236250042915344,
+        "footprint_bytes": 60572296,
+        "kernel_peak_bytes": 60834440,
+        "latest_input_ms": 0.01345837116241455,
+        "latest_ready_ms": 126.94449996948242,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.035666823387145996,
+        "reopen_ms": 0.040166616439819336,
+        "round": 43
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 16.15987503528595,
+        "copy_ms": 6.117833256721497,
+        "footprint_bytes": 60605064,
+        "kernel_peak_bytes": 60834440,
+        "latest_input_ms": 0.012750029563903809,
+        "latest_ready_ms": 136.37916660308838,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.0338749885559082,
+        "reopen_ms": 0.04012501239776611,
+        "round": 44
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 15.545166730880737,
+        "copy_ms": 6.2337082624435425,
+        "footprint_bytes": 60637832,
+        "kernel_peak_bytes": 60883592,
+        "latest_input_ms": 0.013499975204467773,
+        "latest_ready_ms": 121.37337505817413,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.03095829486846924,
+        "reopen_ms": 0.04566669464111328,
+        "round": 45
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 16.403666496276855,
+        "copy_ms": 6.272374987602234,
+        "footprint_bytes": 60637832,
+        "kernel_peak_bytes": 60916360,
+        "latest_input_ms": 0.013916611671447754,
+        "latest_ready_ms": 128.24233329296112,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.032250046730041504,
+        "reopen_ms": 0.04120826721191406,
+        "round": 46
+      },
+      {
+        "byte_count": 262156,
+        "capture_ms": 16.02187490463257,
+        "copy_ms": 6.231041669845581,
+        "footprint_bytes": 60654216,
+        "kernel_peak_bytes": 60916360,
+        "latest_input_ms": 0.01345837116241455,
+        "latest_ready_ms": 133.91033327579498,
+        "paste_kind": "text",
+        "query_pair_return_ms": 0.03162503242492676,
+        "reopen_ms": 0.042999982833862305,
+        "round": 47
+      },
+      {
+        "byte_count": 165,
+        "capture_ms": 16.858333230018616,
+        "copy_ms": 6.130249977111816,
+        "footprint_bytes": 60654216,
+        "kernel_peak_bytes": 60916360,
+        "latest_input_ms": 0.01195836067199707,
+        "latest_ready_ms": 140.7764583826065,
+        "paste_kind": "png",
+        "query_pair_return_ms": 0.039458274841308594,
+        "reopen_ms": 0.04275012016296387,
+        "round": 48
+      }
+    ],
+    "scope": "Original AppModel and copyPrepared to named pasteboard. Search input and Ret executed directly; no GUI/window, event injection or foreground application.",
+    "seed_entries": 41,
+    "successful_writebacks": 48,
+    "synthetic_payload_bytes": 10486405,
+    "timing_note": "Setters measured synchronously. Ready, writeback and capture include observer run-loop wait up to ~5 ms. Data verification excluded from writeback latency. Each round footprint is sampled after autorelease pool drain. Kernel lifetime peak includes load.",
+    "latencies_ms": {
+      "latest_input_ms": {
+        "n": 48,
+        "median": 0.008708357810974121,
+        "p95_nearest_rank": 0.01345837116241455
+      },
+      "latest_ready_ms": {
+        "n": 48,
+        "median": 127.74308335781097,
+        "p95_nearest_rank": 139.84449994564056
+      },
+      "copy_ms": {
+        "n": 48,
+        "median": 6.1657291650772095,
+        "p95_nearest_rank": 6.278958201408386
+      },
+      "capture_ms": {
+        "n": 48,
+        "median": 14.162000000476837,
+        "p95_nearest_rank": 16.800000071525574
+      }
+    }
+  },
+  "text_history_storage": {
+    "unit": "MiB = 1048576 bytes",
+    "peakMetric": "Darwin task_vm_info.ledger_phys_footprint_peak up to completion of operation",
+    "input": "16, 48, 96 unique 1 MiB UTF-8 plain text items",
+    "operations": "8 pin and append pairs per size. Verification in a separate process with a warm filesystem cache.",
+    "results": {
+      "16": {
+        "pinMS": {
+          "median": 18.359896,
+          "min": 16.373334,
+          "max": 23.782291,
+          "n": 8
+        },
+        "appendMS": {
+          "median": 18.602666,
+          "min": 16.988041,
+          "max": 31.569584,
+          "n": 8
+        },
+        "initialLoad": {
+          "durationMS": 44.04325,
+          "after": {
+            "physicalMiB": 36.859832763671875,
+            "peakPhysicalMiB": 36.859832763671875,
+            "residentMiB": 41.84375
+          },
+          "phase": "load"
+        },
+        "mutateProcessPeakMiB": 69.06302642822266,
+        "roundEndFootprintsMiB": [
+          68.76615142822266,
+          68.82865142822266,
+          68.89115142822266,
+          68.95365142822266,
+          68.96927642822266,
+          68.98490142822266,
+          69.01615142822266,
+          69.06302642822266
+        ],
+        "freshVerifyLoad": {
+          "durationMS": 26.775041,
+          "phase": "load",
+          "after": {
+            "residentMiB": 41.890625,
+            "physicalMiB": 36.906707763671875,
+            "peakPhysicalMiB": 36.906707763671875
+          }
+        },
+        "verifiedRows": 24,
+        "operations_and_footprints": [
+          {
+            "durationMS": 44.04325,
+            "after": {
+              "physicalMiB": 36.859832763671875,
+              "peakPhysicalMiB": 36.859832763671875,
+              "residentMiB": 41.84375
+            },
+            "phase": "load"
+          },
+          {
+            "durationMS": 23.782291,
+            "after": {
+              "physicalMiB": 68.71927642822266,
+              "peakPhysicalMiB": 68.71927642822266,
+              "residentMiB": 74.71875
+            },
+            "phase": "pin",
+            "group": 0
+          },
+          {
+            "durationMS": 31.569584,
+            "after": {
+              "physicalMiB": 68.76615142822266,
+              "peakPhysicalMiB": 68.76615142822266,
+              "residentMiB": 74.765625
+            },
+            "phase": "append",
+            "group": 0
+          },
+          {
+            "durationMS": 18.150792,
+            "after": {
+              "physicalMiB": 68.78177642822266,
+              "peakPhysicalMiB": 68.78177642822266,
+              "residentMiB": 74.78125
+            },
+            "phase": "pin",
+            "group": 1
+          },
+          {
+            "durationMS": 19.038166,
+            "after": {
+              "physicalMiB": 68.82865142822266,
+              "peakPhysicalMiB": 68.82865142822266,
+              "residentMiB": 74.828125
+            },
+            "phase": "append",
+            "group": 1
+          },
+          {
+            "durationMS": 18.569,
+            "after": {
+              "physicalMiB": 68.84427642822266,
+              "peakPhysicalMiB": 68.84427642822266,
+              "residentMiB": 74.84375
+            },
+            "phase": "pin",
+            "group": 2
+          },
+          {
+            "durationMS": 21.362,
+            "after": {
+              "physicalMiB": 68.89115142822266,
+              "peakPhysicalMiB": 68.89115142822266,
+              "residentMiB": 74.890625
+            },
+            "phase": "append",
+            "group": 2
+          },
+          {
+            "durationMS": 19.847875,
+            "after": {
+              "physicalMiB": 68.90677642822266,
+              "peakPhysicalMiB": 68.90677642822266,
+              "residentMiB": 74.90625
+            },
+            "phase": "pin",
+            "group": 3
+          },
+          {
+            "durationMS": 19.533,
+            "after": {
+              "physicalMiB": 68.95365142822266,
+              "peakPhysicalMiB": 68.95365142822266,
+              "residentMiB": 74.953125
+            },
+            "phase": "append",
+            "group": 3
+          },
+          {
+            "durationMS": 21.472917,
+            "after": {
+              "physicalMiB": 68.95365142822266,
+              "peakPhysicalMiB": 68.95365142822266,
+              "residentMiB": 74.953125
+            },
+            "phase": "pin",
+            "group": 4
+          },
+          {
+            "durationMS": 18.167166,
+            "after": {
+              "physicalMiB": 68.96927642822266,
+              "peakPhysicalMiB": 68.96927642822266,
+              "residentMiB": 74.96875
+            },
+            "phase": "append",
+            "group": 4
+          },
+          {
+            "durationMS": 16.373334,
+            "after": {
+              "physicalMiB": 68.96927642822266,
+              "peakPhysicalMiB": 68.96927642822266,
+              "residentMiB": 74.96875
+            },
+            "phase": "pin",
+            "group": 5
+          },
+          {
+            "durationMS": 16.988041,
+            "after": {
+              "physicalMiB": 68.98490142822266,
+              "peakPhysicalMiB": 68.98490142822266,
+              "residentMiB": 74.984375
+            },
+            "phase": "append",
+            "group": 5
+          },
+          {
+            "durationMS": 16.950708,
+            "after": {
+              "physicalMiB": 69.00052642822266,
+              "peakPhysicalMiB": 69.00052642822266,
+              "residentMiB": 75
+            },
+            "phase": "pin",
+            "group": 6
+          },
+          {
+            "durationMS": 17.415792,
+            "after": {
+              "physicalMiB": 69.01615142822266,
+              "peakPhysicalMiB": 69.01615142822266,
+              "residentMiB": 75.015625
+            },
+            "phase": "append",
+            "group": 6
+          },
+          {
+            "durationMS": 17.136417,
+            "after": {
+              "physicalMiB": 69.04740142822266,
+              "peakPhysicalMiB": 69.04740142822266,
+              "residentMiB": 75.046875
+            },
+            "phase": "pin",
+            "group": 7
+          },
+          {
+            "durationMS": 17.107083,
+            "after": {
+              "physicalMiB": 69.06302642822266,
+              "peakPhysicalMiB": 69.06302642822266,
+              "residentMiB": 75.0625
+            },
+            "phase": "append",
+            "group": 7
+          }
+        ]
+      },
+      "48": {
+        "pinMS": {
+          "median": 55.7304795,
+          "min": 49.889458,
+          "max": 63.462792,
+          "n": 8
+        },
+        "appendMS": {
+          "median": 54.079208,
+          "min": 46.325125,
+          "max": 77.753292,
+          "n": 8
+        },
+        "initialLoad": {
+          "phase": "load",
+          "durationMS": 72.161875,
+          "after": {
+            "peakPhysicalMiB": 101.76615142822266,
+            "residentMiB": 106.75,
+            "physicalMiB": 101.76615142822266
+          }
+        },
+        "mutateProcessPeakMiB": 183.09439086914062,
+        "roundEndFootprintsMiB": [
+          181.79751586914062,
+          181.86001586914062,
+          181.90689086914062,
+          181.93814086914062,
+          181.95376586914062,
+          181.96939086914062,
+          183.03189086914062,
+          183.09439086914062
+        ],
+        "freshVerifyLoad": {
+          "after": {
+            "physicalMiB": 101.70362854003906,
+            "residentMiB": 106.703125,
+            "peakPhysicalMiB": 101.70362854003906
+          },
+          "durationMS": 67.436125,
+          "phase": "load"
+        },
+        "verifiedRows": 56,
+        "operations_and_footprints": [
+          {
+            "phase": "load",
+            "durationMS": 72.161875,
+            "after": {
+              "peakPhysicalMiB": 101.76615142822266,
+              "residentMiB": 106.75,
+              "physicalMiB": 101.76615142822266
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 63.462792,
+            "group": 0,
+            "after": {
+              "peakPhysicalMiB": 181.70376586914062,
+              "residentMiB": 187.625,
+              "physicalMiB": 181.70376586914062
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 54.394958,
+            "group": 0,
+            "after": {
+              "peakPhysicalMiB": 181.79751586914062,
+              "residentMiB": 187.71875,
+              "physicalMiB": 181.79751586914062
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 49.889458,
+            "group": 1,
+            "after": {
+              "peakPhysicalMiB": 181.81314086914062,
+              "residentMiB": 187.734375,
+              "physicalMiB": 181.81314086914062
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 46.325125,
+            "group": 1,
+            "after": {
+              "peakPhysicalMiB": 181.86001586914062,
+              "residentMiB": 187.78125,
+              "physicalMiB": 181.86001586914062
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 55.435042,
+            "group": 2,
+            "after": {
+              "peakPhysicalMiB": 181.86001586914062,
+              "residentMiB": 187.78125,
+              "physicalMiB": 181.86001586914062
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 48.59925,
+            "group": 2,
+            "after": {
+              "peakPhysicalMiB": 181.90689086914062,
+              "residentMiB": 187.828125,
+              "physicalMiB": 181.90689086914062
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 54.385292,
+            "group": 3,
+            "after": {
+              "peakPhysicalMiB": 181.92251586914062,
+              "residentMiB": 187.84375,
+              "physicalMiB": 181.92251586914062
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 53.763458,
+            "group": 3,
+            "after": {
+              "peakPhysicalMiB": 181.93814086914062,
+              "residentMiB": 187.859375,
+              "physicalMiB": 181.93814086914062
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 50.750292,
+            "group": 4,
+            "after": {
+              "peakPhysicalMiB": 181.93814086914062,
+              "residentMiB": 187.859375,
+              "physicalMiB": 181.93814086914062
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 56.146166,
+            "group": 4,
+            "after": {
+              "peakPhysicalMiB": 181.95376586914062,
+              "residentMiB": 187.875,
+              "physicalMiB": 181.95376586914062
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 61.449917,
+            "group": 5,
+            "after": {
+              "peakPhysicalMiB": 181.95376586914062,
+              "residentMiB": 187.875,
+              "physicalMiB": 181.95376586914062
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 53.577958,
+            "group": 5,
+            "after": {
+              "peakPhysicalMiB": 181.96939086914062,
+              "residentMiB": 187.890625,
+              "physicalMiB": 181.96939086914062
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 56.025917,
+            "group": 6,
+            "after": {
+              "peakPhysicalMiB": 183.01626586914062,
+              "residentMiB": 188.9375,
+              "physicalMiB": 183.01626586914062
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 56.10325,
+            "group": 6,
+            "after": {
+              "peakPhysicalMiB": 183.03189086914062,
+              "residentMiB": 188.953125,
+              "physicalMiB": 183.03189086914062
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 57.018,
+            "group": 7,
+            "after": {
+              "peakPhysicalMiB": 183.07876586914062,
+              "residentMiB": 189,
+              "physicalMiB": 183.07876586914062
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 77.753292,
+            "group": 7,
+            "after": {
+              "peakPhysicalMiB": 183.09439086914062,
+              "residentMiB": 189.015625,
+              "physicalMiB": 183.09439086914062
+            }
+          }
+        ]
+      },
+      "96": {
+        "pinMS": {
+          "median": 113.397146,
+          "min": 94.782125,
+          "max": 165.384625,
+          "n": 8
+        },
+        "appendMS": {
+          "median": 114.566375,
+          "min": 101.080709,
+          "max": 164.120792,
+          "n": 8
+        },
+        "initialLoad": {
+          "phase": "load",
+          "durationMS": 150.378834,
+          "after": {
+            "residentMiB": 203.671875,
+            "physicalMiB": 198.81311798095703,
+            "peakPhysicalMiB": 198.81311798095703
+          }
+        },
+        "mutateProcessPeakMiB": 360.2351531982422,
+        "roundEndFootprintsMiB": [
+          358.9695281982422,
+          359.0476531982422,
+          359.0945281982422,
+          359.1257781982422,
+          359.1414031982422,
+          359.1414031982422,
+          360.1882781982422,
+          360.2351531982422
+        ],
+        "freshVerifyLoad": {
+          "phase": "load",
+          "durationMS": 154.510292,
+          "after": {
+            "physicalMiB": 199.89124298095703,
+            "residentMiB": 204.75,
+            "peakPhysicalMiB": 199.89124298095703
+          }
+        },
+        "verifiedRows": 104,
+        "operations_and_footprints": [
+          {
+            "phase": "load",
+            "durationMS": 150.378834,
+            "after": {
+              "residentMiB": 203.671875,
+              "physicalMiB": 198.81311798095703,
+              "peakPhysicalMiB": 198.81311798095703
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 113.817625,
+            "group": 0,
+            "after": {
+              "residentMiB": 364.75,
+              "physicalMiB": 358.9070281982422,
+              "peakPhysicalMiB": 358.9070281982422
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 111.43825,
+            "group": 0,
+            "after": {
+              "residentMiB": 364.8125,
+              "physicalMiB": 358.9695281982422,
+              "peakPhysicalMiB": 358.9695281982422
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 105.938458,
+            "group": 1,
+            "after": {
+              "residentMiB": 364.828125,
+              "physicalMiB": 358.9851531982422,
+              "peakPhysicalMiB": 358.9851531982422
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 117.6945,
+            "group": 1,
+            "after": {
+              "residentMiB": 364.890625,
+              "physicalMiB": 359.0476531982422,
+              "peakPhysicalMiB": 359.0476531982422
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 112.976667,
+            "group": 2,
+            "after": {
+              "residentMiB": 364.890625,
+              "physicalMiB": 359.0476531982422,
+              "peakPhysicalMiB": 359.0476531982422
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 107.217709,
+            "group": 2,
+            "after": {
+              "residentMiB": 364.9375,
+              "physicalMiB": 359.0945281982422,
+              "peakPhysicalMiB": 359.0945281982422
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 103.457875,
+            "group": 3,
+            "after": {
+              "residentMiB": 364.953125,
+              "physicalMiB": 359.1101531982422,
+              "peakPhysicalMiB": 359.1101531982422
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 109.680875,
+            "group": 3,
+            "after": {
+              "residentMiB": 364.96875,
+              "physicalMiB": 359.1257781982422,
+              "peakPhysicalMiB": 359.1257781982422
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 94.782125,
+            "group": 4,
+            "after": {
+              "residentMiB": 364.96875,
+              "physicalMiB": 359.1257781982422,
+              "peakPhysicalMiB": 359.1257781982422
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 101.080709,
+            "group": 4,
+            "after": {
+              "residentMiB": 364.984375,
+              "physicalMiB": 359.1414031982422,
+              "peakPhysicalMiB": 359.1414031982422
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 165.384625,
+            "group": 5,
+            "after": {
+              "residentMiB": 364.984375,
+              "physicalMiB": 359.1414031982422,
+              "peakPhysicalMiB": 359.1414031982422
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 164.120792,
+            "group": 5,
+            "after": {
+              "residentMiB": 364.984375,
+              "physicalMiB": 359.1414031982422,
+              "peakPhysicalMiB": 359.1414031982422
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 142.259375,
+            "group": 6,
+            "after": {
+              "residentMiB": 365,
+              "physicalMiB": 359.1570281982422,
+              "peakPhysicalMiB": 359.1570281982422
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 135.049375,
+            "group": 6,
+            "after": {
+              "residentMiB": 366.03125,
+              "physicalMiB": 360.1882781982422,
+              "peakPhysicalMiB": 360.1882781982422
+            }
+          },
+          {
+            "phase": "pin",
+            "durationMS": 129.320542,
+            "group": 7,
+            "after": {
+              "residentMiB": 366.0625,
+              "physicalMiB": 360.2195281982422,
+              "peakPhysicalMiB": 360.2195281982422
+            }
+          },
+          {
+            "phase": "append",
+            "durationMS": 118.84375,
+            "group": 7,
+            "after": {
+              "residentMiB": 366.078125,
+              "physicalMiB": 360.2351531982422,
+              "peakPhysicalMiB": 360.2351531982422
+            }
+          }
+        ]
+      }
+    }
+  }
+}

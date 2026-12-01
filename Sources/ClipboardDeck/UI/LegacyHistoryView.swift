@@ -145,9 +145,17 @@ final class LegacyHistoryView: NSView, NSTableViewDataSource, NSTableViewDelegat
             (table.view(atColumn: 0, row: index, makeIfNecessary: false) as? LegacyHistoryCell)?.refreshImage()
         }
         let warning = model.hotkeyWarning.map { $0.title + "：" + $0.message }
+        let listStatus: String?
+        if model.isSearching {
+            listStatus = "正在搜索…"
+        } else if rows.isEmpty {
+            listStatus = model.entries.isEmpty ? "暂无记录。复制内容后会显示在这里。" : "没有找到匹配的记录"
+        } else {
+            listStatus = nil
+        }
         message.stringValue = [
             model.persistentError, warning, model.isPreparingCopy ? "正在准备粘贴…" : nil,
-            model.toast, rows.isEmpty ? "暂无记录。复制内容后会显示在这里。" : nil,
+            model.toast, listStatus,
         ].compactMap { $0 }.joined(separator: "\n")
         message.isHidden = message.stringValue.isEmpty
         pause.title = model.isPaused ? "继续记录" : "暂停"
@@ -191,7 +199,8 @@ final class LegacyHistoryView: NSView, NSTableViewDataSource, NSTableViewDelegat
     }
     func tableViewSelectionDidChange(_ notification: Notification) {
         guard !updating, rows.indices.contains(table.selectedRow) else { return }
-        model.selectedID = rows[table.selectedRow].id
+        let id = rows[table.selectedRow].id
+        if model.visibleEntries.contains(where: { $0.id == id }) { model.selectedID = id }
     }
     func controlTextDidChange(_ obj: Notification) { model.query = search.stringValue }
     @objc private func changeFilter() { model.filter = ClipFilter.allCases[filter.indexOfSelectedItem] }
@@ -199,15 +208,35 @@ final class LegacyHistoryView: NSView, NSTableViewDataSource, NSTableViewDelegat
     @objc private func selectRow() {
         tableViewSelectionDidChange(Notification(name: NSTableView.selectionDidChangeNotification))
     }
-    private var actionEntry: ClipEntry? { model.selectedEntry }
-    func menuWillOpen(_ menu: NSMenu) {
-        guard rows.indices.contains(table.clickedRow) else { return }
-        model.selectedID = rows[table.clickedRow].id
+    private func actionEntry(for sender: Any?) -> ClipEntry? {
+        let id: UUID?
+        if let item = sender as? NSMenuItem {
+            id = item.representedObject as? UUID
+        } else if sender is NSTableView {
+            id = rows.indices.contains(table.clickedRow) ? rows[table.clickedRow].id : nil
+        } else {
+            id = model.selectedID
+        }
+        guard let id, rows.contains(where: { $0.id == id }) else { return nil }
+        return model.visibleEntries.first { $0.id == id }
     }
-    @objc private func pasteRow() { if let entry = actionEntry { model.onPaste?(entry) } }
-    @objc private func copyRow() { if let entry = actionEntry { model.copyOnly(entry) } }
-    @objc private func pinRow() { if let entry = actionEntry { model.togglePin(entry) } }
-    @objc private func deleteRow() { if let entry = actionEntry { model.remove(entry) } }
+    func menuWillOpen(_ menu: NSMenu) {
+        let id = rows.indices.contains(table.clickedRow) ? rows[table.clickedRow].id : nil
+        for item in menu.items { item.representedObject = id }
+        if let id, model.visibleEntries.contains(where: { $0.id == id }) { model.selectedID = id }
+    }
+    @objc private func pasteRow(_ sender: Any? = nil) {
+        if let entry = actionEntry(for: sender) { model.onPaste?(entry) }
+    }
+    @objc private func copyRow(_ sender: Any? = nil) {
+        if let entry = actionEntry(for: sender) { model.copyOnly(entry) }
+    }
+    @objc private func pinRow(_ sender: Any? = nil) {
+        if let entry = actionEntry(for: sender) { model.togglePin(entry) }
+    }
+    @objc private func deleteRow(_ sender: Any? = nil) {
+        if let entry = actionEntry(for: sender) { model.remove(entry) }
+    }
 
     @objc private func clearHistory() {
         guard let window else { return }
@@ -224,8 +253,8 @@ final class LegacyHistoryView: NSView, NSTableViewDataSource, NSTableViewDelegat
         }
     }
 
-    @objc private func previewRow() {
-        guard let entry = actionEntry, let window else { return }
+    @objc private func previewRow(_ sender: Any?) {
+        guard let entry = actionEntry(for: sender), let window else { return }
         let alert = NSAlert()
         alert.messageText = entry.kind == .image ? "图片预览" : "完整内容"
         alert.addButton(withTitle: "关闭")
@@ -372,6 +401,8 @@ final class LegacyHistoryView: NSView, NSTableViewDataSource, NSTableViewDelegat
             view.search.stringValue = "git status"
             view.controlTextDidChange(Notification(name: NSControl.textDidChangeNotification))
             try check(SelfTestWait.until { view.rows.count == 1 }, "native search updates rows")
+            let previousMenuItem = NSMenuItem()
+            previousMenuItem.representedObject = view.rows.first?.id
             view.search.stringValue = ""
             view.controlTextDidChange(Notification(name: NSControl.textDidChangeNotification))
             view.filter.selectItem(at: ClipFilter.allCases.firstIndex(of: .files)!)
@@ -379,6 +410,8 @@ final class LegacyHistoryView: NSView, NSTableViewDataSource, NSTableViewDelegat
             try check(SelfTestWait.until { view.rows.count == 1 && view.rows.first?.kind == .files }, "file filter")
             var pasted: UUID?
             model.onPaste = { pasted = $0.id }
+            view.pasteRow(previousMenuItem)
+            try check(pasted == nil, "a menu from an earlier search cannot paste the new selection")
             view.pasteRow()
             try check(pasted == view.rows.first?.id, "paste action routes the selected entry")
             let pin = model.selectedEntry!.isPinned

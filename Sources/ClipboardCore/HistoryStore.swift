@@ -287,7 +287,10 @@ public final class HistoryStore {
             throw HistoryError.tooManyPins
         }
         updated[index].isPinned.toggle()
-        try commit(trimmed(updated))
+        let retained = trimmed(updated)
+        // A pin flag alone changes no file references. Unpinning can still
+        // evict an attachment if pinned items were holding the store over its limit.
+        try commit(retained, cleanUnusedSidecars: retained.count != updated.count)
     }
 
     public func remove(_ id: UUID) throws {
@@ -542,7 +545,7 @@ public final class HistoryStore {
         return result
     }
 
-    private func commit(_ updated: [ClipEntry]) throws {
+    private func commit(_ updated: [ClipEntry], cleanUnusedSidecars: Bool = true) throws {
         // Source app names are externally supplied strings. Reject an impossible
         // serialized size before JSON encoding allocates another copy.
         var remaining = maxManifestBytes
@@ -561,7 +564,7 @@ public final class HistoryStore {
         try data.write(to: manifest, options: .atomic)
         try manager.setAttributes([.posixPermissions: 0o600], ofItemAtPath: manifest.path)
         entries = updated
-        cleanupUnusedSidecars(updated)
+        if cleanUnusedSidecars { cleanupUnusedSidecars(updated) }
     }
 
     private func cleanupUnusedSidecars(_ retained: [ClipEntry]) {

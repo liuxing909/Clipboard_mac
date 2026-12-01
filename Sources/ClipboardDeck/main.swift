@@ -38,6 +38,8 @@ MainActor.assumeIsolated {
             try FormatSelfTests.run()
         } else if arguments.contains("--self-test-hotkey-system") {
             try HotkeySelfTests.runSystemRegistration()
+        } else if arguments.contains("--benchmark-search") {
+            try SearchPerformanceSupport.run()
         } else if arguments.contains("--benchmark") {
             try PerformanceSupport.run()
         } else if arguments.contains("--benchmark-office") {

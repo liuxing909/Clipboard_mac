@@ -97,6 +97,7 @@ enum AppModelSelfTests {
         try checkShortcutRecorderInterleavings(model)
         try checkFilteringAndResources(model)
         try checkFormatFiltering(model)
+        try checkLargeSearch(directory: directory.appendingPathComponent("large-search"))
         try checkBackgroundOperations(directory: directory.appendingPathComponent("background"), defaults: defaults)
         try checkRepeatedCaptureLifecycle(
             directory: directory.appendingPathComponent("capture-stress"), defaults: defaults)
@@ -1002,7 +1003,71 @@ enum AppModelSelfTests {
         )
     }
 
+    private static func checkLargeSearch(directory: URL) throws {
+        let model = AppModel(directory: directory, isPreview: true)
+        guard let store = model.store else { throw HistoryError.damagedHistory }
+        let text = String(repeating: "一段用于检索的正文。", count: 18_000)
+        let old = try store.add(.text(text + "旧目标"), sourceApp: "Fixture")
+        let latest = try store.add(.text("等待搜索的新目标"), sourceApp: "Fixture")
+        model.refresh()
+        model.prepareForPresentation()
+        var pasted: [UUID] = []
+        model.onPaste = { pasted.append($0.id) }
+
+        model.query = "旧目标"
+        try check(model.isSearching, "large search leaves main actor available before result delivery")
+        model.query = "新目标"
+        model.moveSelection(1)
+        model.pasteSelected()
+        try check(
+            model.visibleEntries.isEmpty && model.selectedEntry == nil && pasted.isEmpty,
+            "Return during replacement search cannot paste prior history")
+        try check(
+            SelfTestWait.until { !model.isSearching } && model.visibleEntries.map(\.id) == [latest],
+            "only the last search result is selectable")
+        model.pasteSelected()
+        try check(pasted == [latest], "Return on a completed search pastes its match")
+
+        model.query = "旧目标"
+        model.filter = .image
+        try check(
+            SelfTestWait.until { !model.isSearching } && model.visibleEntries.isEmpty,
+            "type filter applied during search supersedes its matches")
+        model.filter = .all
+        guard let first = model.entries.first(where: { $0.id == old }) else {
+            throw PreviewSupport.TestError.failed("large search fixture")
+        }
+        model.remove(first)
+        try check(
+            SelfTestWait.until { !model.isSearching } && model.visibleEntries.isEmpty,
+            "removing a pending match cannot restore it after completion")
+
+        _ = try store.add(.text(text + "重开"), sourceApp: "Fixture")
+        model.refresh()
+        model.query = "重开"
+        try check(model.isSearching, "large lookup was submitted before hiding")
+        model.setPanelVisible(false)
+        let added = try store.add(.text("面板收起后的记录"), sourceApp: "Fixture")
+        model.refresh()
+        try check(
+            !model.isSearching && model.visibleEntries.isEmpty && model.selectedEntry == nil,
+            "hidden capture does not start another search or expose results")
+        model.pasteSelected()
+        try check(pasted == [latest], "hidden results cannot be pasted")
+        model.prepareForPresentation()
+        try check(
+            model.query.isEmpty && !model.isSearching && model.selectedEntry?.id == added,
+            "reopening immediately selects the newest hidden capture")
+        // Force one more delivery after the interrupted search to catch late stale results.
+        model.query = "收起后"
+        try check(
+            SelfTestWait.until { !model.isSearching } && model.visibleEntries.map(\.id) == [added],
+            "a completion from before hiding cannot overwrite the reopened search")
+        print("SEARCH CASE: large queries, superseded results, safe Return, deletion, hide and reopen")
+    }
+
     private static func checkFormatFiltering(_ model: AppModel) throws {
+        model.prepareForPresentation()
         let store = model.store!
         let richID = try store.add(
             .richText(text: "保留样式的文字", formats: ["public.html": Data("<b>保留样式的文字</b>".utf8)]), sourceApp: "Format Test")

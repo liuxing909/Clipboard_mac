@@ -175,14 +175,19 @@ struct HistoryPanelView: View {
                 }.buttonStyle(.plain)
             }
             Spacer()
-            Text("\(model.visibleEntries.count)").font(.system(size: 11, design: .monospaced))
-                .foregroundStyle(.tertiary)
+            if !model.isSearching {
+                Text("\(model.visibleEntries.count)").font(.system(size: 11, design: .monospaced))
+                    .foregroundStyle(.tertiary)
+            }
         }.padding(.horizontal, 20).padding(.top, 12)
     }
 
     private var history: some View {
         Group {
-            if model.visibleEntries.isEmpty {
+            if model.isSearching {
+                ProgressView("正在搜索…").controlSize(.small)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if model.visibleEntries.isEmpty {
                 VStack(spacing: 12) {
                     Image(systemName: model.entries.isEmpty ? "doc.on.clipboard" : "magnifyingglass")
                         .font(.system(size: 34, weight: .light)).foregroundStyle(accent.opacity(0.6))
@@ -203,6 +208,9 @@ struct HistoryPanelView: View {
                                 .id(entry.id)
                             }
                         }.padding(14)
+                    }
+                    .onAppear {
+                        if let id = model.selectedID { proxy.scrollTo(id) }
                     }
                     .onChange(of: model.selectedID) { _, id in
                         if let id { withAnimation(.easeOut(duration: 0.12)) { proxy.scrollTo(id) } }
@@ -312,6 +320,14 @@ private struct ClipCard: View {
     let onPreview: () -> Void
     var selected: Bool { model.selectedID == entry.id }
 
+    private var currentRow: ClipEntry? { model.visibleEntries.first { $0.id == entry.id } }
+
+    private func pasteCurrentRow() {
+        guard let row = currentRow else { return }
+        model.selectedID = row.id
+        model.onPaste?(row)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 5) {
@@ -372,16 +388,16 @@ private struct ClipCard: View {
                     selected ? accent.opacity(0.55) : .primary.opacity(0.065), lineWidth: 1)
             )
             .contentShape(RoundedRectangle(cornerRadius: 11))
-            .onTapGesture {
-                model.selectedID = entry.id; model.onPaste?(entry)
-            }
+            .onTapGesture { pasteCurrentRow() }
             .contextMenu {
-                Button("粘贴") { model.onPaste?(entry) }
-                Button("仅复制") { model.copyOnly(entry) }
-                Button(entry.kind == .image ? "预览图片" : "查看完整内容", action: onPreview)
+                Button("粘贴") { pasteCurrentRow() }
+                Button("仅复制") {
+                    if let row = currentRow { model.copyOnly(row) }
+                }
+                Button(entry.kind == .image ? "预览图片" : "查看完整内容") { if currentRow != nil { onPreview() } }
                 Divider()
-                Button(entry.isPinned ? "取消固定" : "固定") { model.togglePin(entry) }
-                Button("删除", role: .destructive) { model.remove(entry) }
+                Button(entry.isPinned ? "取消固定" : "固定") { if let row = currentRow { model.togglePin(row) } }
+                Button("删除", role: .destructive) { if let row = currentRow { model.remove(row) } }
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(String(entry.title.prefix(100)))

@@ -286,7 +286,7 @@ enum ClipboardAccess {
             else { throw HistoryError.invalidImage }
             let handle = try FileHandle(forReadingFrom: url)
             defer { try? handle.close() }
-            let data = try BoundedFileReader.read(from: handle, limit: HistoryStore.maxImageBytes + 1)
+            let data = try BoundedFileReader.read(from: handle, limit: HistoryStore.maxImageBytes + 1, expectedSize: size)
             guard data.count <= HistoryStore.maxImageBytes else { throw HistoryError.tooLarge }
             // Stored images have already been decoded at capture. Check the exact
             // persisted bytes and container here without expanding large historical
